@@ -1,13 +1,12 @@
 /**
- * Controlador Principal del Álbum Dulce & Hector
- * Arquitectura modular y limpia
+ * Controlador principal — Dulce & Hector · Archivo Fotográfico
  */
 import { icons } from './modules/icons.js';
-import { initAmbientParticles } from './modules/particles.js';
 import { FavoritesManager } from './modules/favorites.js';
 import { LightboxGallery } from './modules/lightbox.js';
 import { GalleryGrid } from './modules/gallery.js';
-import { initTooltips } from '../herramientas/frontend_embellecedor/impecable/components/tooltip.js';
+
+const THEME_KEY = 'dulce_theme_v2';
 
 class DulceAlbumApp {
     constructor() {
@@ -15,18 +14,17 @@ class DulceAlbumApp {
         this.fotosFiltradas = [];
         this.categoriaActiva = 'todas';
         this.busquedaActual = '';
+        this.featuredItems = [];
+        this.featuredIdx = 0;
+        this.toastTimer = null;
 
         this.favManager = new FavoritesManager();
-        this.lightbox = new LightboxGallery();
+        this.lightbox = new LightboxGallery(this.favManager, (archivo) => this.toggleFavorite(archivo));
         this.gallery = new GalleryGrid(
             'album-grid',
             'album-empty',
             (idx) => this.lightbox.open(idx),
-            (file) => {
-                const res = this.favManager.toggle(file);
-                this.actualizarContadoresFiltros();
-                return res;
-            }
+            (archivo) => this.toggleFavorite(archivo)
         );
 
         this.init();
@@ -35,212 +33,363 @@ class DulceAlbumApp {
     async init() {
         this.inyectarIconosUI();
         this.initTheme();
-        initAmbientParticles('particles-canvas');
 
         try {
             const res = await fetch('fotos.json');
             const data = await res.json();
-            this.todasLasFotos = data.fotos;
-            this.fotosFiltradas = [...this.todasLasFotos];
+            this.todasLasFotos = data.fotos.map((foto, idx) => ({ ...foto, _num: idx + 1 }));
 
-            this.actualizarHeroStack();
+            this.actualizarMetaArchivo();
+            this.configurarPortadaDestacada();
             this.actualizarContadoresFiltros();
-            this.filtrarYRederizar();
+            this.filtrarYRenderizar();
             this.setupEventListeners();
-            initTooltips('[data-tooltip]');
+            this.initMagneticElements();
         } catch (err) {
-            console.error("Error al cargar fotos:", err);
+            console.error('Error al cargar fotos.json:', err);
+            this.mostrarToast('No se pudieron cargar las láminas');
         }
     }
 
     inyectarIconosUI() {
-        // Marca
-        const brandHeart = document.querySelector('.album-brand-heart');
-        if (brandHeart) brandHeart.innerHTML = icons.heart;
-
-        // Búsqueda
-        const searchWrap = document.querySelector('.album-search-icon-wrap');
-        if (searchWrap) searchWrap.innerHTML = icons.search;
-
-        const clearBtn = document.getElementById('clear-search-btn');
-        if (clearBtn) clearBtn.innerHTML = icons.close;
-
-        // Botones navbar
-        const musicIconWrap = document.querySelector('.music-icon-wrap');
-        if (musicIconWrap) musicIconWrap.innerHTML = icons.music;
-
-        const randomBtn = document.getElementById('album-btn-random');
-        if (randomBtn) randomBtn.innerHTML = `${icons.sparkles} <span>Sorpresa</span>`;
-
-        const themeBtn = document.getElementById('theme-toggle-btn');
-        if (themeBtn) themeBtn.innerHTML = icons.moon;
-
-        // Filtros Categorías con SVG
-        const filterIcons = {
-            todas: icons.grid,
-            favoritos: icons.heart,
-            dulce: icons.dog,
-            juntos: icons.users,
-            artisticas: icons.palette,
-            hector: icons.user,
-            luna: icons.moonStars
+        const setIcon = (id, svg) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = svg;
         };
 
-        document.querySelectorAll('.album-filter-btn').forEach(btn => {
-            const cat = btn.dataset.category;
-            const iconSvg = filterIcons[cat] || icons.sparkles;
-            const label = btn.querySelector('.label-text')?.textContent || cat;
-            const count = btn.querySelector('.count')?.textContent || '(0)';
-            btn.innerHTML = `${iconSvg} <span class="label-text">${label}</span> <span class="count">${count}</span>`;
+        setIcon('search-icon-wrap', icons.search);
+        setIcon('clear-search-btn', icons.close);
+        setIcon('music-icon-wrap', icons.music);
+        setIcon('play-icon-wrap', icons.play);
+        setIcon('hero-arrow-wrap', icons.arrowDown);
+        setIcon('shuffle-icon-wrap', icons.shuffle);
+    }
+
+    actualizarMetaArchivo() {
+        const total = this.todasLasFotos.length;
+        const gifs = this.todasLasFotos.filter((f) => this.esGif(f)).length;
+
+        const eyebrow = document.getElementById('archive-eyebrow');
+        if (eyebrow) {
+            eyebrow.textContent = gifs > 0
+                ? `Archivo familiar · ${total} láminas · ${gifs} GIFs`
+                : `Archivo familiar · ${total} fotografías`;
+        }
+
+        const colophon = document.getElementById('footer-colophon');
+        if (colophon) {
+            colophon.textContent = `Dulce & Hector — Archivo Fotográfico · ${total} láminas`;
+        }
+    }
+
+    esGif(foto) {
+        return Boolean(foto.esGif || foto.archivo.toLowerCase().endsWith('.gif'));
+    }
+
+    configurarPortadaDestacada() {
+        const preferidas = ['Dulce-Hector.jpg', 'Dulce-retrato-estudio.png', 'Dulce-corazones.jpg'];
+        this.featuredItems = preferidas
+            .map((name) => this.todasLasFotos.find((f) => f.archivo === name))
+            .filter(Boolean);
+
+        if (this.featuredItems.length === 0) {
+            this.featuredItems = this.todasLasFotos.slice(0, 3);
+        }
+
+        const switcher = document.getElementById('featured-switcher');
+        if (switcher) {
+            switcher.innerHTML = '';
+            this.featuredItems.forEach((foto, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `plate-tab ${i === 0 ? 'active' : ''}`;
+                btn.textContent = String(i + 1).padStart(2, '0');
+                btn.setAttribute('aria-label', `Ver destacada: ${foto.descripcion}`);
+                btn.addEventListener('click', () => this.mostrarDestacada(i));
+                switcher.appendChild(btn);
+            });
+        }
+
+        const plateBtn = document.getElementById('featured-plate-btn');
+        plateBtn?.addEventListener('click', () => {
+            const actual = this.featuredItems[this.featuredIdx];
+            if (!actual) return;
+            const idxEnFiltradas = this.fotosFiltradas.findIndex((f) => f.archivo === actual.archivo);
+            if (idxEnFiltradas !== -1) {
+                this.lightbox.open(idxEnFiltradas);
+            } else {
+                this.categoriaActiva = 'todas';
+                this.busquedaActual = '';
+                this.sincronizarUIFiltros();
+                this.filtrarYRenderizar();
+                const idx = this.fotosFiltradas.findIndex((f) => f.archivo === actual.archivo);
+                if (idx !== -1) this.lightbox.open(idx);
+            }
+        });
+
+        this.mostrarDestacada(0, true);
+    }
+
+    mostrarDestacada(index, instant = false) {
+        const foto = this.featuredItems[index];
+        if (!foto) return;
+        this.featuredIdx = index;
+
+        const img = document.getElementById('featured-plate-img');
+        const caption = document.getElementById('featured-plate-caption');
+        const src = foto.miniatura || `assets/images/${foto.archivo}`;
+
+        if (img) {
+            if (instant) {
+                img.src = src;
+                img.alt = foto.descripcion;
+            } else {
+                img.classList.add('is-swapping');
+                setTimeout(() => {
+                    img.src = src;
+                    img.alt = foto.descripcion;
+                    img.classList.remove('is-swapping');
+                }, 180);
+            }
+        }
+        if (caption) caption.textContent = foto.descripcion;
+
+        document.querySelectorAll('.plate-tab').forEach((tab, i) => {
+            tab.classList.toggle('active', i === index);
         });
     }
 
-    actualizarHeroStack() {
-        const p1 = document.getElementById('hero-p1');
-        const p2 = document.getElementById('hero-p2');
-        const p3 = document.getElementById('hero-p3');
+    toggleFavorite(archivo) {
+        const nuevoEstado = this.favManager.toggle(archivo);
+        this.actualizarContadoresFiltros();
+        this.gallery.updateFavoriteState(archivo, nuevoEstado);
+        this.mostrarToast(nuevoEstado ? 'Guardada en favoritos' : 'Quitada de favoritos');
 
-        if (this.todasLasFotos.length >= 3) {
-            if (p1) p1.querySelector('img').src = `assets/images/${this.todasLasFotos[0].archivo}`;
-            if (p2) p2.querySelector('img').src = `assets/images/${this.todasLasFotos[23]?.archivo || this.todasLasFotos[1].archivo}`;
-            if (p3) p3.querySelector('img').src = `assets/images/${this.todasLasFotos[3]?.archivo || this.todasLasFotos[2].archivo}`;
+        if (this.categoriaActiva === 'favoritos' && !nuevoEstado) {
+            this.filtrarYRenderizar();
         }
-
-        const totalBadge = document.getElementById('total-photos-count');
-        if (totalBadge) totalBadge.textContent = `${this.todasLasFotos.length} Fotos`;
+        return nuevoEstado;
     }
 
-    filtrarYRederizar() {
-        this.fotosFiltradas = this.todasLasFotos.filter(foto => {
-            const matchCat = (this.categoriaActiva === 'todas') 
-                ? true 
-                : (this.categoriaActiva === 'favoritos')
-                    ? this.favManager.has(foto.archivo)
-                    : foto.categorias && foto.categorias.includes(this.categoriaActiva);
+    filtrarYRenderizar() {
+        const q = this.busquedaActual.toLowerCase();
 
-            const matchQuery = this.busquedaActual === '' 
-                || foto.descripcion.toLowerCase().includes(this.busquedaActual.toLowerCase())
-                || (foto.categorias && foto.categorias.some(c => c.toLowerCase().includes(this.busquedaActual.toLowerCase())));
+        this.fotosFiltradas = this.todasLasFotos.filter((foto) => {
+            let matchCat = true;
+            if (this.categoriaActiva === 'favoritos') {
+                matchCat = this.favManager.has(foto.archivo);
+            } else if (this.categoriaActiva === 'gifs') {
+                matchCat = this.esGif(foto);
+            } else if (this.categoriaActiva !== 'todas') {
+                matchCat = Boolean(foto.categorias && foto.categorias.includes(this.categoriaActiva));
+            }
+
+            const matchQuery = !q
+                || foto.descripcion.toLowerCase().includes(q)
+                || (foto.categorias && foto.categorias.some((c) => c.toLowerCase().includes(q)))
+                || (q === 'gif' && this.esGif(foto));
 
             return matchCat && matchQuery;
         });
 
         this.lightbox.setItems(this.fotosFiltradas);
         this.gallery.render(this.fotosFiltradas, this.favManager);
+
+        const countEl = document.getElementById('result-count');
+        if (countEl) {
+            countEl.textContent = `${this.fotosFiltradas.length} de ${this.todasLasFotos.length}`;
+        }
     }
 
     actualizarContadoresFiltros() {
-        const counts = { todas: this.todasLasFotos.length, favoritos: this.favManager.count() };
-        this.todasLasFotos.forEach(f => {
-            if (f.categorias) {
-                f.categorias.forEach(cat => counts[cat] = (counts[cat] || 0) + 1);
-            }
+        const counts = {
+            todas: this.todasLasFotos.length,
+            favoritos: this.favManager.count(),
+            gifs: this.todasLasFotos.filter((f) => this.esGif(f)).length
+        };
+
+        this.todasLasFotos.forEach((f) => {
+            (f.categorias || []).forEach((cat) => {
+                counts[cat] = (counts[cat] || 0) + 1;
+            });
         });
 
-        document.querySelectorAll('.album-filter-btn').forEach(btn => {
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
             const cat = btn.dataset.category;
             const countSpan = btn.querySelector('.count');
-            if (countSpan && counts[cat] !== undefined) {
-                countSpan.textContent = `(${counts[cat]})`;
-            }
+            if (countSpan) countSpan.textContent = String(counts[cat] || 0);
         });
+    }
+
+    sincronizarUIFiltros() {
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
+            const active = btn.dataset.category === this.categoriaActiva;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+        const searchInput = document.getElementById('album-search');
+        const clearBtn = document.getElementById('clear-search-btn');
+        if (searchInput) searchInput.value = this.busquedaActual;
+        clearBtn?.classList.toggle('visible', this.busquedaActual.length > 0);
     }
 
     setupEventListeners() {
         // Filtros
-        document.querySelectorAll('.album-filter-btn').forEach(btn => {
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.album-filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
                 this.categoriaActiva = btn.dataset.category;
-                this.filtrarYRederizar();
+                this.sincronizarUIFiltros();
+                this.filtrarYRenderizar();
             });
+        });
+
+        // Reset desde estado vacío
+        document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+            this.categoriaActiva = 'todas';
+            this.busquedaActual = '';
+            this.sincronizarUIFiltros();
+            this.filtrarYRenderizar();
         });
 
         // Búsqueda
         const searchInput = document.getElementById('album-search');
         const clearBtn = document.getElementById('clear-search-btn');
 
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                this.busquedaActual = e.target.value.trim();
-                clearBtn?.classList.toggle('visible', this.busquedaActual.length > 0);
-                this.filtrarYRederizar();
-            });
-        }
+        searchInput?.addEventListener('input', (e) => {
+            this.busquedaActual = e.target.value.trim();
+            clearBtn?.classList.toggle('visible', this.busquedaActual.length > 0);
+            this.filtrarYRenderizar();
+        });
 
-        if (clearBtn) {
-            clearBtn.addEventListener('click', () => {
-                if (searchInput) {
-                    searchInput.value = '';
-                    this.busquedaActual = '';
-                    clearBtn.classList.remove('visible');
-                    this.filtrarYRederizar();
-                    searchInput.focus();
-                }
-            });
-        }
+        clearBtn?.addEventListener('click', () => {
+            if (!searchInput) return;
+            searchInput.value = '';
+            this.busquedaActual = '';
+            clearBtn.classList.remove('visible');
+            this.filtrarYRenderizar();
+            searchInput.focus();
+        });
 
-        // Música ambiental de recuerdos
+        // Música
         const musicBtn = document.getElementById('music-toggle-btn');
         const audio = document.getElementById('album-audio');
         let playingMusic = false;
 
         if (musicBtn && audio) {
             musicBtn.addEventListener('click', () => {
-                const iconWrap = musicBtn.querySelector('.music-icon-wrap');
-                const label = musicBtn.querySelector('.music-label');
+                const iconWrap = document.getElementById('music-icon-wrap');
+                const label = document.getElementById('music-label');
 
                 if (!playingMusic) {
                     audio.play().then(() => {
                         playingMusic = true;
-                        musicBtn.classList.add('active');
-                        if (iconWrap) iconWrap.innerHTML = icons.volume2;
+                        musicBtn.classList.add('is-active');
+                        if (iconWrap) iconWrap.innerHTML = icons.volume;
                         if (label) label.textContent = 'Sonando';
-                    }).catch(e => console.log('Audio error:', e));
+                    }).catch(() => {
+                        this.mostrarToast('No se pudo reproducir el audio');
+                    });
                 } else {
                     audio.pause();
                     playingMusic = false;
-                    musicBtn.classList.remove('active');
+                    musicBtn.classList.remove('is-active');
                     if (iconWrap) iconWrap.innerHTML = icons.music;
                     if (label) label.textContent = 'Música';
                 }
             });
         }
 
-        // Sorpresa
+        // Modo presentación
+        const startSlideshow = () => {
+            if (this.fotosFiltradas.length === 0) return;
+            this.lightbox.open(0, true);
+        };
+        document.getElementById('slideshow-start-btn')?.addEventListener('click', startSlideshow);
+        document.getElementById('hero-slideshow-btn')?.addEventListener('click', startSlideshow);
+
+        // Al azar (sin confeti)
         document.getElementById('album-btn-random')?.addEventListener('click', () => {
             if (this.fotosFiltradas.length === 0) return;
             const azar = Math.floor(Math.random() * this.fotosFiltradas.length);
             this.lightbox.open(azar);
-            this.favManager.dispararEfecto();
         });
 
-        // Tema
+        // Tema (claro editorial por defecto / oscuro museo)
         const themeBtn = document.getElementById('theme-toggle-btn');
-        if (themeBtn) {
-            themeBtn.addEventListener('click', () => {
-                const current = document.documentElement.getAttribute('data-theme') || 'dark';
-                const next = current === 'dark' ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', next);
-                localStorage.setItem('dulce_theme', next);
-                themeBtn.innerHTML = next === 'dark' ? icons.moon : icons.sun;
+        themeBtn?.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem(THEME_KEY, next);
+            this.actualizarIconoTema(next);
+            this.mostrarToast(next === 'dark' ? 'Modo galería oscura' : 'Modo papel editorial');
+        });
+    }
+
+    initMagneticElements() {
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!finePointer || reduceMotion) return;
+
+        const attach = (el, maxMove, parallaxImg = null, imgMove = 0) => {
+            if (!el) return;
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+                const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+                el.classList.add('is-magnetic-active');
+                el.style.setProperty('--mag-x', `${(nx * maxMove).toFixed(2)}px`);
+                el.style.setProperty('--mag-y', `${(ny * maxMove).toFixed(2)}px`);
+                if (parallaxImg && imgMove) {
+                    el.style.setProperty('--img-x', `${(-nx * imgMove).toFixed(2)}px`);
+                    el.style.setProperty('--img-y', `${(-ny * imgMove).toFixed(2)}px`);
+                }
             });
-        }
+            el.addEventListener('pointerleave', () => {
+                el.classList.remove('is-magnetic-active');
+                el.style.setProperty('--mag-x', '0px');
+                el.style.setProperty('--mag-y', '0px');
+                if (parallaxImg) {
+                    el.style.setProperty('--img-x', '0px');
+                    el.style.setProperty('--img-y', '0px');
+                }
+            });
+        };
+
+        attach(
+            document.getElementById('featured-plate-btn'),
+            8,
+            document.getElementById('featured-plate-img'),
+            4
+        );
+        attach(document.querySelector('.btn-primary'), 4);
     }
 
     initTheme() {
-        const saved = localStorage.getItem('dulce_theme') || 'dark';
+        const saved = localStorage.getItem(THEME_KEY) || 'light';
         document.documentElement.setAttribute('data-theme', saved);
+        this.actualizarIconoTema(saved);
+    }
+
+    actualizarIconoTema(theme) {
         const themeBtn = document.getElementById('theme-toggle-btn');
-        if (themeBtn) {
-            themeBtn.innerHTML = saved === 'dark' ? icons.moon : icons.sun;
-        }
+        if (!themeBtn) return;
+        themeBtn.innerHTML = theme === 'light' ? icons.moon : icons.sun;
+        themeBtn.setAttribute('data-tooltip', theme === 'light' ? 'Modo galería oscura' : 'Modo papel editorial');
+    }
+
+    mostrarToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('visible');
+        clearTimeout(this.toastTimer);
+        this.toastTimer = setTimeout(() => {
+            toast.classList.remove('visible');
+        }, 2000);
     }
 }
 
-// Inicialización
 document.addEventListener('DOMContentLoaded', () => {
     new DulceAlbumApp();
 });
-

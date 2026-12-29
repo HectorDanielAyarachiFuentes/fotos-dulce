@@ -1,25 +1,27 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dulce & Hector — Álbum Fotográfico & Memorias</title>
-    
-    <!-- Metadatos SEO, Open Graph & Redes Sociales (WhatsApp, Telegram, Twitter, Discord) -->
-    <meta name="description" content="Una colección viva de momentos inolvidables, travesuras, disfraces y paseos de Dulce & Hector. Explora cada retrato y revive recuerdos en alta resolución.">
+    <title>Dulce & Hector — Archivo Fotográfico</title>
+
+    <!-- Metadatos SEO, Open Graph & Redes Sociales -->
+    <meta name="description"
+        content="Archivo fotográfico de Dulce & Hector: paseos, disfraces y retratos reunidos en un álbum personal.">
     <meta name="author" content="Hector Daniel Ayarachi Fuentes">
-    <meta name="theme-color" content="#f59e0b">
-    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#f5f0e8">
+    <meta name="color-scheme" content="light dark">
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hectordanielayarachifuentes.github.io/fotos-dulce/">
-    <meta property="og:site_name" content="Dulce & Hector — Álbum Fotográfico">
-    <meta property="og:title" content="Dulce & Hector — Álbum Fotográfico & Memorias 🐕✨">
-    <meta property="og:description" content="Una colección viva de momentos inolvidables, disfraces y paseos. Explora cada retrato con música, modo noche y recuerdos interactivos.">
-    <meta property="og:image" content="https://hectordanielayarachifuentes.github.io/fotos-dulce/assets/images/Dulce-corazones.jpg">
-    <meta property="og:image:alt" content="Dulce con corona y corazones — Amor flotante">
+    <meta property="og:site_name" content="Dulce & Hector — Archivo Fotográfico">
+    <meta property="og:title" content="Dulce & Hector — Archivo Fotográfico">
+    <meta property="og:description" content="Paseos, disfraces y los momentos que guardamos con Dulce.">
+    <meta property="og:image"
+        content="https://hectordanielayarachifuentes.github.io/fotos-dulce/assets/images/Dulce-corazones.jpg">
+    <meta property="og:image:alt" content="Dulce con corona y corazones">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="es_AR">
@@ -27,178 +29,208 @@
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://hectordanielayarachifuentes.github.io/fotos-dulce/">
-    <meta name="twitter:title" content="Dulce & Hector — Álbum Fotográfico & Memorias 🐕✨">
-    <meta name="twitter:description" content="Una colección viva de momentos inolvidables, travesuras y paseos de Dulce. Explora cada retrato en alta resolución.">
-    <meta name="twitter:image" content="https://hectordanielayarachifuentes.github.io/fotos-dulce/assets/images/Dulce-corazones.jpg">
+    <meta name="twitter:title" content="Dulce & Hector — Archivo Fotográfico">
+    <meta name="twitter:description" content="Paseos, disfraces y los momentos que guardamos con Dulce.">
+    <meta name="twitter:image"
+        content="https://hectordanielayarachifuentes.github.io/fotos-dulce/assets/images/Dulce-corazones.jpg">
 
-    <!-- Google Fonts: Playfair Display + Inter -->
+    <!-- Tipografía editorial: Newsreader + DM Sans + IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+        rel="stylesheet">
 
-    <!-- Suite Frontend Embellecedor -->
-    <link rel="stylesheet" href="herramientas/frontend_embellecedor/ui-pro-max/styles/ui-pro-max.css">
-    <link rel="stylesheet" href="herramientas/frontend_embellecedor/impecable/styles/impeccable.css">
-    <link rel="stylesheet" href="herramientas/frontend_embellecedor/impecable/styles/buttons.css">
-    <link rel="stylesheet" href="herramientas/frontend_embellecedor/skill-ul/styles/skill-ul.css">
-    <!-- Estilos compilados de SCSS -->
+    <!-- Estilos compilados desde SCSS -->
     <link rel="stylesheet" href="scss/style.css">
 
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231c1917%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23f5f0e8%22 font-family=%22Georgia,serif%22 font-style=%22italic%22>D</text></svg>">
 </head>
 
 <body>
-    <!-- Efecto de Luz Ambiental Viva -->
-    <div class="ambient-glow"></div>
-    <!-- Canvas de Partículas Flotantes Suaves -->
-    <canvas id="particles-canvas"></canvas>
+    <header class="site-header" id="top">
+        <div class="site-header-inner">
+            <a href="#top" class="site-brand">
+                <span class="site-brand-name">Dulce &amp; Hector</span>
+                <span class="site-brand-sub">Archivo</span>
+            </a>
 
-    <!-- Navegación Superior -->
-    <header class="album-navbar">
-        <a href="#" class="album-brand">
-            <span class="album-brand-heart"></span>
-            <span>Dulce & Hector</span>
-        </a>
+            <div class="site-header-right">
+                <label class="search-field" for="album-search">
+                    <span class="sr-only">Buscar fotos</span>
+                    <span class="search-icon" id="search-icon-wrap" aria-hidden="true"></span>
+                    <input type="search" id="album-search" class="search-input" placeholder="Buscar lámina..."
+                        autocomplete="off">
+                    <button type="button" class="search-clear" id="clear-search-btn"
+                        aria-label="Limpiar búsqueda"></button>
+                </label>
 
-        <div class="album-nav-center">
-            <div class="album-search-wrapper">
-                <span class="album-search-icon-wrap"></span>
-                <input type="search" id="album-search" class="album-search-input" placeholder="Buscar entre las memorias..." autocomplete="off">
-                <button class="album-clear-btn" id="clear-search-btn" aria-label="Limpiar búsqueda">×</button>
+                <div class="header-controls">
+                    <button type="button" class="icon-btn" id="music-toggle-btn" data-tooltip="Música de fondo"
+                        aria-label="Música de fondo">
+                        <span class="music-dot" aria-hidden="true"></span>
+                        <span id="music-icon-wrap" aria-hidden="true"></span>
+                        <span class="btn-label" id="music-label">Música</span>
+                    </button>
+                    <button type="button" class="icon-btn" id="slideshow-start-btn" data-tooltip="Iniciar presentación"
+                        aria-label="Iniciar presentación">
+                        <span id="play-icon-wrap" aria-hidden="true"></span>
+                        <span class="btn-label">Presentación</span>
+                    </button>
+                    <button type="button" class="icon-btn icon-btn--square" id="theme-toggle-btn"
+                        data-tooltip="Cambiar tema" data-tooltip-align="end" aria-label="Cambiar tema"></button>
+                </div>
             </div>
-        </div>
-
-        <div class="album-nav-actions">
-            <button class="album-action-pill" id="music-toggle-btn" data-tooltip="Música de recuerdos">
-                <span class="music-icon-wrap"></span>
-                <span class="music-label">Música</span>
-            </button>
-            <button class="album-action-pill" id="album-btn-random" data-tooltip="Recuerdo sorpresa">
-                <span>Sorpresa</span>
-            </button>
-            <button class="album-action-pill" id="theme-toggle-btn" data-tooltip="Cambiar iluminación">
-            </button>
         </div>
         <audio id="album-audio" loop preload="none" src="assets/audio/perrito-payaso-silla.mp3"></audio>
     </header>
 
     <main>
-        <!-- Sección Hero Editorial -->
-        <section class="album-hero">
-            <div class="album-hero-content">
-                <span class="album-hero-badge">
-                    ✦ Edición Especial de Recuerdos
-                </span>
-                <h1 class="album-hero-title">El Álbum de Nuestra Historia</h1>
-                <p class="album-hero-desc">
-                    Una colección viva de momentos inolvidables, travesuras, disfraces y paseos. Explora cada retrato, guarda tus favoritos o navega en alta resolución.
+        <!-- Portada Editorial -->
+        <section class="masthead" aria-labelledby="masthead-title">
+            <div>
+                <p class="masthead-eyebrow" id="archive-eyebrow">Archivo familiar</p>
+                <h1 class="masthead-title" id="masthead-title">El álbum de<br><em>Dulce</em></h1>
+                <p class="masthead-lead">
+                    Paseos, disfraces y los momentos que fuimos guardando juntos. Un archivo simple para volver a
+                    mirarlos cuando den ganas.
                 </p>
 
-                <div class="album-stats-row">
-                    <div class="album-stat-card">
-                        <div class="album-stat-value" id="total-photos-count">28</div>
-                        <div class="album-stat-label">Retratos</div>
-                    </div>
-                    <div class="album-stat-card">
-                        <div class="album-stat-value">Infinitas</div>
-                        <div class="album-stat-label">Aventuras</div>
-                    </div>
-                    <div class="album-stat-card">
-                        <div class="album-stat-value">100%</div>
-                        <div class="album-stat-label">Amor Puro</div>
-                    </div>
+                <div class="masthead-actions">
+                    <a href="#archivo" class="btn-primary">
+                        <span>Ver archivo</span>
+                        <span id="hero-arrow-wrap" aria-hidden="true"></span>
+                    </a>
+                    <button type="button" class="btn-link" id="hero-slideshow-btn">
+                        Modo presentación
+                    </button>
                 </div>
             </div>
 
-            <!-- Polaroids Apiladas Interactivas (Auto-contenidas) -->
-            <div class="album-hero-stack">
-                <div class="hero-polaroid hero-polaroid-1" id="hero-p1">
-                    <img src="assets/images/Dulce-caminando.jpg" alt="Dulce">
-                </div>
-                <div class="hero-polaroid hero-polaroid-2" id="hero-p2">
-                    <img src="assets/images/Dulce-Hector.jpg" alt="Dulce y Hector">
-                </div>
-                <div class="hero-polaroid hero-polaroid-3" id="hero-p3">
-                    <img src="assets/images/Dulce-corazones.jpg" alt="Amor flotante">
-                </div>
+            <figure class="featured-plate">
+                <button type="button" class="featured-plate-frame" id="featured-plate-btn"
+                    aria-label="Abrir lámina destacada">
+                    <div class="featured-plate-img-box">
+                        <img src="assets/images/Dulce-Hector.jpg" alt="Dulce y Hector" class="featured-plate-img"
+                            id="featured-plate-img">
+                    </div>
+                </button>
+                <figcaption class="featured-plate-footer">
+                    <p class="featured-plate-caption" id="featured-plate-caption">Juntos siempre</p>
+                    <div class="featured-plate-switcher" id="featured-switcher" role="group"
+                        aria-label="Láminas destacadas"></div>
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- Barra de filtros minimalista -->
+        <section class="filter-bar" id="archivo" aria-label="Filtrar fotografías">
+            <div class="filter-tabs" id="album-filters" role="tablist">
+                <button type="button" class="filter-tab active" data-category="todas" role="tab" aria-selected="true">
+                    <span>Todas</span> <span class="count"></span>
+                </button>
+                <button type="button" class="filter-tab" data-category="dulce" role="tab" aria-selected="false">
+                    <span>Dulce</span> <span class="count"></span>
+                </button>
+                <button type="button" class="filter-tab" data-category="juntos" role="tab" aria-selected="false">
+                    <span>Juntos</span> <span class="count"></span>
+                </button>
+                <button type="button" class="filter-tab" data-category="artisticas" role="tab" aria-selected="false">
+                    <span>Creativas</span> <span class="count"></span>
+                </button>
+                <button type="button" class="filter-tab" data-category="hector" role="tab" aria-selected="false">
+                    <span>Hector</span> <span class="count"></span>
+                </button>
+                <button type="button" class="filter-tab" data-category="luna" role="tab" aria-selected="false">
+                    <span>Luna</span> <span class="count"></span>
+                </button>
+                <button type="button" class="filter-tab" data-category="gifs" role="tab" aria-selected="false">
+                    <span>GIFs</span> <span class="count"></span>
+                </button>
+                <button type="button" class="filter-tab" data-category="favoritos" role="tab" aria-selected="false">
+                    <span>Favoritos</span> <span class="count"></span>
+                </button>
+            </div>
+
+            <div class="filter-meta">
+                <span class="filter-result-count" id="result-count"></span>
+                <button type="button" class="random-link" id="album-btn-random">
+                    <span id="shuffle-icon-wrap" aria-hidden="true"></span>
+                    <span>Al azar</span>
+                </button>
             </div>
         </section>
 
-        <!-- Barra de Categorías / Filtros Vectoriales -->
-        <section class="album-categories-bar">
-            <div class="album-filter-pills" id="album-filters">
-                <button class="album-filter-btn active skill-badge-shine" data-category="todas">
-                    <span class="label-text">Todas</span> <span class="count">(28)</span>
-                </button>
-                <button class="album-filter-btn skill-badge-shine" data-category="favoritos">
-                    <span class="label-text">Favoritos</span> <span class="count">(0)</span>
-                </button>
-                <button class="album-filter-btn skill-badge-shine" data-category="dulce">
-                    <span class="label-text">Dulce</span> <span class="count">(0)</span>
-                </button>
-                <button class="album-filter-btn skill-badge-shine" data-category="juntos">
-                    <span class="label-text">Juntos</span> <span class="count">(0)</span>
-                </button>
-                <button class="album-filter-btn skill-badge-shine" data-category="artisticas">
-                    <span class="label-text">Creativas</span> <span class="count">(0)</span>
-                </button>
-                <button class="album-filter-btn skill-badge-shine" data-category="hector">
-                    <span class="label-text">Hector</span> <span class="count">(0)</span>
-                </button>
-                <button class="album-filter-btn skill-badge-shine" data-category="luna">
-                    <span class="label-text">Luna</span> <span class="count">(0)</span>
-                </button>
-            </div>
-        </section>
+        <!-- Galería Masonry -->
+        <section class="gallery-section" aria-label="Galería de fotografías">
+            <div class="masonry-grid" id="album-grid"></div>
 
-        <!-- Galería de Tarjetas Masonry con Scroll Reveal -->
-        <section class="album-grid-container">
-            <div class="album-masonry" id="album-grid">
-                <!-- Inyectado por GalleryGrid -->
-            </div>
-
-            <!-- Estado Vacío -->
-            <div id="album-empty" style="display:none; text-align:center; padding: 4rem 1rem;">
-                <div style="font-size:3rem; margin-bottom:1rem;">🔍</div>
-                <h3 style="font-family:var(--font-serif); font-size:1.6rem; margin:0 0 0.5rem;">No se encontraron retratos</h3>
-                <p style="color:var(--album-text-muted);">Prueba ajustando el término de búsqueda o seleccionando otra categoría.</p>
+            <div class="gallery-empty" id="album-empty">
+                <h2 class="gallery-empty-title">No encontramos láminas con ese criterio</h2>
+                <p class="gallery-empty-text">Probá con otra palabra o volvé a mostrar todo el archivo.</p>
+                <button type="button" class="btn-link" id="reset-filters-btn">Mostrar todas las fotos</button>
             </div>
         </section>
     </main>
 
-    <!-- Modal Lightbox Editorial de Pantalla Completa -->
-    <div class="album-lightbox" id="album-lightbox" role="dialog" aria-modal="true">
-        <div class="album-lightbox-top">
-            <div>
-                <h2 class="album-lightbox-title" id="lightbox-title">Recuerdo</h2>
-                <div class="album-lightbox-counter" id="lightbox-counter">1 de 28</div>
+    <footer class="site-footer">
+        <span id="footer-colophon">Dulce &amp; Hector — Archivo Fotográfico</span>
+        <a href="#top" class="footer-top-link">Volver arriba ↑</a>
+    </footer>
+
+    <!-- Lightbox de estudio con modo presentación y tira de miniaturas -->
+    <div class="lightbox" id="album-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="lightbox-top">
+            <div class="lightbox-info">
+                <span class="lightbox-counter" id="lightbox-counter">01 / 53</span>
+                <h2 class="lightbox-title" id="lightbox-title">Lámina</h2>
+                <span class="lightbox-category" id="lightbox-category"></span>
             </div>
-            <button class="album-action-pill imp-btn" id="lightbox-close"></button>
+
+            <div class="lightbox-actions">
+                <button type="button" class="lb-btn lb-btn--square" id="lightbox-fav" data-tooltip="Favorito (F)"
+                    aria-label="Marcar como favorito"></button>
+                <button type="button" class="lb-btn" id="lightbox-play" data-tooltip="Presentación (Espacio)"
+                    aria-label="Iniciar o pausar presentación">
+                    <span id="lb-play-icon" aria-hidden="true"></span>
+                    <span class="btn-label" id="lb-play-label">Presentación</span>
+                </button>
+                <a href="#" class="lb-btn" id="lightbox-download" download data-tooltip="Descargar original"
+                    aria-label="Descargar original">
+                    <span id="lb-download-icon" aria-hidden="true"></span>
+                    <span class="btn-label">Original</span>
+                </a>
+                <button type="button" class="lb-btn lb-btn--square" id="lightbox-close" data-tooltip="Cerrar (Esc)"
+                    data-tooltip-align="end" aria-label="Cerrar visor"></button>
+            </div>
         </div>
 
-        <div class="album-lightbox-main">
-            <button class="album-lightbox-nav album-lightbox-prev" id="lightbox-prev" aria-label="Foto anterior"></button>
-            <img src="" alt="Ampliación" id="lightbox-img" class="album-lightbox-image">
-            <button class="album-lightbox-nav album-lightbox-next" id="lightbox-next" aria-label="Foto siguiente"></button>
+        <div class="lightbox-stage" id="lightbox-stage">
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev"
+                aria-label="Foto anterior"></button>
+            <img src="" alt="" id="lightbox-img" class="lightbox-image">
+            <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next"
+                aria-label="Foto siguiente"></button>
+            <p class="lightbox-note" id="lightbox-note"></p>
         </div>
 
-        <div class="album-lightbox-bottom">
-            <div class="album-lightbox-hint">
-                <span>Navegar con</span>
-                <kbd class="album-kbd-badge">←</kbd>
-                <kbd class="album-kbd-badge">→</kbd>
-                <span>o</span>
-                <kbd class="album-kbd-badge">Esc</kbd>
-            </div>
-            <div style="display:flex; gap:0.75rem;">
-                <a href="#" class="album-action-pill imp-btn imp-btn-primary" id="lightbox-download" download></a>
+        <div class="lightbox-bottom">
+            <div class="slideshow-progress" id="slideshow-progress" aria-hidden="true"></div>
+            <div class="lightbox-filmstrip" id="lightbox-filmstrip" aria-label="Miniaturas"></div>
+            <div class="lightbox-hints">
+                <span><kbd>←</kbd><kbd>→</kbd> navegar</span>
+                <span><kbd>F</kbd> favorito</span>
+                <span><kbd>Espacio</kbd> presentación</span>
+                <span><kbd>Esc</kbd> cerrar</span>
             </div>
         </div>
     </div>
 
-    <!-- Librería Confetti y App Modular -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Aviso discreto -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script type="module" src="js/app.js"></script>
 </body>
 

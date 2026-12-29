@@ -1,11 +1,16 @@
 /**
- * Módulo de Gestión de Favoritos y Persistencia Local
+ * Gestión de favoritos con persistencia local (sin efectos estridentes)
  */
 const STORAGE_KEY = 'dulce_favoritos';
 
 export class FavoritesManager {
     constructor() {
-        this.favoritos = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            this.favoritos = new Set(raw ? JSON.parse(raw) : []);
+        } catch {
+            this.favoritos = new Set();
+        }
     }
 
     has(archivo) {
@@ -13,15 +18,14 @@ export class FavoritesManager {
     }
 
     toggle(archivo) {
-        const estado = this.favoritos.has(archivo);
-        if (estado) {
+        const yaEsFav = this.favoritos.has(archivo);
+        if (yaEsFav) {
             this.favoritos.delete(archivo);
         } else {
             this.favoritos.add(archivo);
-            this.dispararEfecto();
         }
         this.guardar();
-        return !estado;
+        return !yaEsFav;
     }
 
     count() {
@@ -29,18 +33,10 @@ export class FavoritesManager {
     }
 
     guardar() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...this.favoritos]));
-    }
-
-    dispararEfecto() {
-        if (window.confetti) {
-            window.confetti({
-                particleCount: 45,
-                spread: 60,
-                origin: { y: 0.8 },
-                colors: ['#f43f5e', '#f59e0b', '#fbbf24']
-            });
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([...this.favoritos]));
+        } catch {
+            // Ignorar si localStorage no está disponible
         }
     }
 }
-

@@ -5,7 +5,10 @@
             "descripcion": "Paseo tranquilo",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1316,
+            "alto": 640,
+            "miniatura": "assets/thumbs/Dulce-caminando.webp"
         },
         {
             "archivo": "Dulce-chavo.png",
@@ -13,7 +16,11 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-chavo.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulce-colorado.png",
@@ -21,7 +28,11 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-colorado.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulce-corazones.jpg",
@@ -29,49 +40,70 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1280,
+            "alto": 720,
+            "miniatura": "assets/thumbs/Dulce-corazones.webp"
         },
         {
             "archivo": "Dulce-gif.gif",
             "descripcion": "Mirada brillante",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 426,
+            "alto": 240,
+            "esGif": true
         },
         {
             "archivo": "Dulce-gorrito.jpg",
             "descripcion": "Frío invernal",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 2048,
+            "alto": 996,
+            "miniatura": "assets/thumbs/Dulce-gorrito.webp"
         },
         {
             "archivo": "Dulce-gorro.jpg",
             "descripcion": "Estilo único",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1280,
+            "alto": 926,
+            "miniatura": "assets/thumbs/Dulce-gorro.webp"
         },
         {
             "archivo": "Dulce-linda.jpg",
             "descripcion": "Sonrisa dulce",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1316,
+            "alto": 640,
+            "miniatura": "assets/thumbs/Dulce-linda.webp"
         },
         {
             "archivo": "Dulce-linda.png",
             "descripcion": "Mirada tierna",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-linda.webp"
         },
         {
             "archivo": "Dulce-mala.jpeg",
             "descripcion": "Actitud rebelde",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1600,
+            "alto": 474,
+            "miniatura": "assets/thumbs/Dulce-mala.webp"
         },
         {
             "archivo": "Dulce-mundo.jpg",
@@ -79,7 +111,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1024,
+            "alto": 1536,
+            "miniatura": "assets/thumbs/Dulce-mundo.webp"
         },
         {
             "archivo": "Dulce-paraiso.png",
@@ -87,7 +122,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-paraiso.webp"
         },
         {
             "archivo": "Dulce-Psicodelica.jpg",
@@ -95,7 +133,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 2048,
+            "alto": 1152,
+            "miniatura": "assets/thumbs/Dulce-Psicodelica.webp"
         },
         {
             "archivo": "Dulce-reina-2.jpg",
@@ -103,7 +144,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 2048,
+            "alto": 1152,
+            "miniatura": "assets/thumbs/Dulce-reina-2.webp"
         },
         {
             "archivo": "Dulce-reina.jpg",
@@ -111,7 +155,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 720,
+            "alto": 718,
+            "miniatura": "assets/thumbs/Dulce-reina.webp"
         },
         {
             "archivo": "Dulce-reina.png",
@@ -119,7 +166,11 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-reina.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulce-sprite-Sheet.png",
@@ -127,7 +178,11 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-sprite-Sheet.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulcetransparente.png",
@@ -135,7 +190,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulcetransparente.webp"
         },
         {
             "archivo": "Dulce-conduce.png",
@@ -143,14 +201,20 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-conduce.webp"
         },
         {
             "archivo": "Hector-fuma.jpg",
             "descripcion": "Momento pensativo",
             "categorias": [
                 "hector"
-            ]
+            ],
+            "ancho": 1571,
+            "alto": 500,
+            "miniatura": "assets/thumbs/Hector-fuma.webp"
         },
         {
             "archivo": "Hector-luna.jpg",
@@ -158,21 +222,30 @@
             "categorias": [
                 "hector",
                 "artisticas"
-            ]
+            ],
+            "ancho": 2048,
+            "alto": 1152,
+            "miniatura": "assets/thumbs/Hector-luna.webp"
         },
         {
             "archivo": "Hector-malo.jpg",
             "descripcion": "Mirada intensa",
             "categorias": [
                 "hector"
-            ]
+            ],
+            "ancho": 1024,
+            "alto": 1536,
+            "miniatura": "assets/thumbs/Hector-malo.webp"
         },
         {
             "archivo": "Luna-mala.jpg",
             "descripcion": "Luna misteriosa",
             "categorias": [
                 "luna"
-            ]
+            ],
+            "ancho": 640,
+            "alto": 480,
+            "miniatura": "assets/thumbs/Luna-mala.webp"
         },
         {
             "archivo": "Dulce-Hector.jpg",
@@ -181,7 +254,10 @@
                 "dulce",
                 "hector",
                 "juntos"
-            ]
+            ],
+            "ancho": 2048,
+            "alto": 1152,
+            "miniatura": "assets/thumbs/Dulce-Hector.webp"
         },
         {
             "archivo": "Dulce-cartel.jpg",
@@ -189,14 +265,20 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-cartel.webp"
         },
         {
             "archivo": "Dulce-muñeco.jpg",
             "descripcion": "Abrazo suave",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-muñeco.webp"
         },
         {
             "archivo": "Dulce-princesa.jpg",
@@ -204,14 +286,21 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-princesa.webp"
         },
         {
             "archivo": "Dulce-3.jpg",
             "descripcion": "Pose divertida",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1344,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-3.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulce-luces-neon.png",
@@ -219,14 +308,20 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1664,
+            "alto": 928,
+            "miniatura": "assets/thumbs/Dulce-luces-neon.webp"
         },
         {
             "archivo": "Dulce-sol-primavera.png",
             "descripcion": "Sol y primavera radiante",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 1664,
+            "alto": 928,
+            "miniatura": "assets/thumbs/Dulce-sol-primavera.webp"
         },
         {
             "archivo": "Dulce-noche-magica.jpg",
@@ -234,7 +329,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1280,
+            "alto": 720,
+            "miniatura": "assets/thumbs/Dulce-noche-magica.webp"
         },
         {
             "archivo": "Dulce-payaso-silla.png",
@@ -242,7 +340,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1024,
+            "alto": 1536,
+            "miniatura": "assets/thumbs/Dulce-payaso-silla.webp"
         },
         {
             "archivo": "Dulce-atardecer-dorado.png",
@@ -250,14 +351,20 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1536,
+            "alto": 1024,
+            "miniatura": "assets/thumbs/Dulce-atardecer-dorado.webp"
         },
         {
             "archivo": "Dulce-retrato-vintage.jpg",
             "descripcion": "Retrato vintage de Dulce",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 2048,
+            "alto": 1152,
+            "miniatura": "assets/thumbs/Dulce-retrato-vintage.webp"
         },
         {
             "archivo": "Dulce-reina-flores.png",
@@ -265,7 +372,11 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 800,
+            "alto": 1332,
+            "miniatura": "assets/thumbs/Dulce-reina-flores.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulce-destello-celestial.png",
@@ -273,7 +384,11 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 864,
+            "alto": 1222,
+            "miniatura": "assets/thumbs/Dulce-destello-celestial.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulce-cielo-azul.jpg",
@@ -281,7 +396,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 1365,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-cielo-azul.webp"
         },
         {
             "archivo": "Dulce-paisaje-onirico.png",
@@ -289,7 +407,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 2816,
+            "alto": 1536,
+            "miniatura": "assets/thumbs/Dulce-paisaje-onirico.webp"
         },
         {
             "archivo": "Dulce-rosa-crepusculo.png",
@@ -297,7 +418,10 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 2744,
+            "alto": 1568,
+            "miniatura": "assets/thumbs/Dulce-rosa-crepusculo.webp"
         },
         {
             "archivo": "Dulce-aurora-dorada.jpg",
@@ -305,7 +429,11 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 864,
+            "alto": 1222,
+            "miniatura": "assets/thumbs/Dulce-aurora-dorada.webp",
+            "fondo": "claro"
         },
         {
             "archivo": "Dulce-viaje-fantasia.png",
@@ -313,21 +441,134 @@
             "categorias": [
                 "dulce",
                 "artisticas"
-            ]
+            ],
+            "ancho": 2816,
+            "alto": 1536,
+            "miniatura": "assets/thumbs/Dulce-viaje-fantasia.webp"
         },
         {
             "archivo": "Dulce-aventura-parque.png",
             "descripcion": "Gran aventura en el parque",
             "categorias": [
                 "dulce"
-            ]
+            ],
+            "ancho": 2560,
+            "alto": 1440,
+            "miniatura": "assets/thumbs/Dulce-aventura-parque.webp"
         },
         {
             "archivo": "Dulce-galaxia-estrellada.jpg",
             "descripcion": "Galaxia de recuerdos",
             "categorias": [
                 "artisticas"
-            ]
+            ],
+            "ancho": 4320,
+            "alto": 7680,
+            "miniatura": "assets/thumbs/Dulce-galaxia-estrellada.webp"
+        },
+        {
+            "archivo": "Dulce-rockera-80s.gif",
+            "descripcion": "Dulce rockera ochentera",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 360,
+            "alto": 640,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-transformacion-80s.gif",
+            "descripcion": "Transformación ochentera",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 360,
+            "alto": 640,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-recostada-curiosa.gif",
+            "descripcion": "Recostada y curiosa",
+            "categorias": [
+                "dulce"
+            ],
+            "ancho": 360,
+            "alto": 640,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-ladeando-cabeza.gif",
+            "descripcion": "Ladeando la cabeza",
+            "categorias": [
+                "dulce"
+            ],
+            "ancho": 360,
+            "alto": 640,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-oreja-arriba.gif",
+            "descripcion": "Oreja arriba y sonrisa",
+            "categorias": [
+                "dulce"
+            ],
+            "ancho": 360,
+            "alto": 640,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-tiburon-ataque.gif",
+            "descripcion": "Domando al tiburón",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 640,
+            "alto": 360,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-mirada-timida.gif",
+            "descripcion": "Mirada tímida",
+            "categorias": [
+                "dulce"
+            ],
+            "ancho": 360,
+            "alto": 640,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-retrato-sonrisa.gif",
+            "descripcion": "Cambio a gran sonrisa",
+            "categorias": [
+                "dulce"
+            ],
+            "ancho": 360,
+            "alto": 640,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-surf-tiburon.gif",
+            "descripcion": "Surfeando sobre tiburón",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 640,
+            "alto": 360,
+            "esGif": true
+        },
+        {
+            "archivo": "Dulce-retrato-estudio.png",
+            "descripcion": "Retrato tierno en estudio",
+            "categorias": [
+                "dulce"
+            ],
+            "ancho": 1728,
+            "alto": 2304,
+            "miniatura": "assets/thumbs/Dulce-retrato-estudio.webp"
         }
     ]
 }

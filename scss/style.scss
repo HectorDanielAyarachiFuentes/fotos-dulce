@@ -1,26 +1,6 @@
 // ==========================================================================
-// ARCHIVO PRINCIPAL DE ESTILOS
-// Este archivo importa todos los parciales en el orden correcto.
-// No debería contener ninguna regla de estilo directamente.
+// ARCHIVO PRINCIPAL DE ESTILOS — DULCE & HECTOR ARCHIVO FOTOGRÁFICO
+// Arquitectura limpia y autónoma (sin colisiones de estilos legacy).
 // ==========================================================================
 
-// 1. Sistema de temas (debe ir primero para definir CSS custom properties)
-@use 'theme-variables';
-
-// 2. Configuración y utilidades
-@use 'variables';
-@use 'mixins';
-
-// 2. Estilos base (reset, tipografía, etc.)
-@use 'base';
-
-// 3. Componentes (bloques de UI reutilizables)
-@use 'theme-toggle';
-@use 'search-filter';
-@use 'estanteria';
-@use 'portafotos';
-@use 'lightbox';
-@use 'buttons';
-
-// 4. Álbum Editorial Suite
 @use 'album-editorial';
