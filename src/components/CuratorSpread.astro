@@ -38,16 +38,16 @@ const bottomRightB = pick('Dulce-cerdito-granja.jpg');
       </a>
     </div>
 
-    <!-- Spread asimétrico de revista (Bento editorial con aire y proporciones reales) -->
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
+    <!-- Spread asimétrico de revista (móvil: 1 + 1 + 2 lado a lado; tablet/PC: bento completo) -->
+    <div class="grid grid-cols-1 gap-3.5 md:grid-cols-12 md:gap-5">
       <!-- Lámina vertical protagonista -->
       <button
         type="button"
         data-open-archivo={heroLeft.archivo}
         aria-label={`Abrir ${heroLeft.descripcion}`}
-        class="spread-card group relative flex cursor-pointer flex-col overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2.5 text-left md:col-span-5"
+        class="spread-card group relative flex cursor-pointer flex-col overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2 md:p-2.5 text-left md:col-span-5"
       >
-        <div class="relative aspect-[3/4] md:aspect-auto md:flex-1 w-full overflow-hidden bg-[var(--bg-mat)]">
+        <div class="relative aspect-[4/4.6] md:aspect-auto md:flex-1 w-full overflow-hidden bg-[var(--bg-mat)]">
           <img
             src={heroLeft.thumbUrl}
             alt={heroLeft.descripcion}
@@ -59,22 +59,22 @@ const bottomRightB = pick('Dulce-cerdito-granja.jpg');
             Ver en grande
           </span>
         </div>
-        <div class="mt-3 flex items-baseline justify-between gap-3 px-1">
+        <div class="mt-2.5 md:mt-3 flex items-baseline justify-between gap-3 px-1">
           <div>
-            <span class="block font-serif text-[1.15rem] italic leading-tight text-[var(--ink)]">{heroLeft.descripcion}</span>
-            <span class="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-[var(--ink-muted)]">Obra destacada</span>
+            <span class="block font-serif text-[1.08rem] md:text-[1.15rem] italic leading-tight text-[var(--ink)]">{heroLeft.descripcion}</span>
+            <span class="font-mono text-[0.62rem] md:text-[0.66rem] uppercase tracking-[0.08em] text-[var(--ink-muted)]">Obra destacada</span>
           </div>
-          <span class="font-mono text-[0.72rem] tabular-nums text-[var(--accent)]">N.º {heroLeft.plate}</span>
+          <span class="font-mono text-[0.7rem] md:text-[0.72rem] tabular-nums text-[var(--accent)]">N.º {heroLeft.plate}</span>
         </div>
       </button>
 
-      <!-- Columna derecha: panorámica arriba + dúo abajo -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-7 md:gap-5">
+      <!-- Columna derecha: panorámica arriba + dúo lado a lado ya en móvil -->
+      <div class="grid grid-cols-2 gap-3 md:col-span-7 md:gap-5">
         <button
           type="button"
           data-open-archivo={topRight.archivo}
           aria-label={`Abrir ${topRight.descripcion}`}
-          class="spread-card group relative cursor-pointer overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2.5 text-left sm:col-span-2"
+          class="spread-card group relative col-span-2 cursor-pointer overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2 md:p-2.5 text-left"
         >
           <div class="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-mat)]">
             <img
@@ -88,12 +88,12 @@ const bottomRightB = pick('Dulce-cerdito-granja.jpg');
               Ver en grande
             </span>
           </div>
-          <div class="mt-3 flex items-baseline justify-between gap-3 px-1">
+          <div class="mt-2.5 md:mt-3 flex items-baseline justify-between gap-3 px-1">
             <div>
-              <span class="block font-serif text-[1.15rem] italic leading-tight text-[var(--ink)]">{topRight.descripcion}</span>
-              <span class="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-[var(--ink-muted)]">Dulce &amp; Hector · Edición retro</span>
+              <span class="block font-serif text-[1.08rem] md:text-[1.15rem] italic leading-tight text-[var(--ink)]">{topRight.descripcion}</span>
+              <span class="font-mono text-[0.62rem] md:text-[0.66rem] uppercase tracking-[0.08em] text-[var(--ink-muted)]">Dulce &amp; Hector · Edición retro</span>
             </div>
-            <span class="font-mono text-[0.72rem] tabular-nums text-[var(--accent)]">N.º {topRight.plate}</span>
+            <span class="font-mono text-[0.7rem] md:text-[0.72rem] tabular-nums text-[var(--accent)]">N.º {topRight.plate}</span>
           </div>
         </button>
 
@@ -102,9 +102,9 @@ const bottomRightB = pick('Dulce-cerdito-granja.jpg');
             type="button"
             data-open-archivo={foto.archivo}
             aria-label={`Abrir ${foto.descripcion}`}
-            class="spread-card group relative cursor-pointer overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2.5 text-left"
+            class="spread-card group relative cursor-pointer overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2 md:p-2.5 text-left"
           >
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-mat)]">
+            <div class="relative aspect-[4/3.6] sm:aspect-[4/3] w-full overflow-hidden bg-[var(--bg-mat)]">
               <img
                 src={foto.thumbUrl}
                 alt={foto.descripcion}
@@ -113,9 +113,9 @@ const bottomRightB = pick('Dulce-cerdito-granja.jpg');
                 class="h-full w-full object-cover object-center"
               />
             </div>
-            <div class="mt-2.5 flex items-baseline justify-between gap-2 px-1">
-              <span class="truncate font-serif text-[1.02rem] italic text-[var(--ink)]">{foto.descripcion}</span>
-              <span class="shrink-0 font-mono text-[0.68rem] tabular-nums text-[var(--accent)]">N.º {foto.plate}</span>
+            <div class="mt-2 md:mt-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2 px-0.5">
+              <span class="truncate font-serif text-[0.94rem] md:text-[1.02rem] italic text-[var(--ink)]">{foto.descripcion}</span>
+              <span class="shrink-0 font-mono text-[0.62rem] md:text-[0.68rem] tabular-nums text-[var(--accent)]">N.º {foto.plate}</span>
             </div>
           </button>
         ))}

@@ -30,10 +30,10 @@ const items = curatedNames
 const doubled = [...items, ...items];
 ---
 
-<section aria-label="Recorrido destacado" class="overflow-hidden border-b border-[var(--rule)] py-7 md:py-9">
-  <div class="mx-auto mb-4 flex w-[min(92vw,1280px)] items-center justify-between gap-4">
-    <p class="m-0 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-      En exhibición · Deslizá o hacé clic para abrir
+<section aria-label="Recorrido destacado" class="overflow-hidden border-b border-[var(--rule)] py-5 md:py-9">
+  <div class="mx-auto mb-3 md:mb-4 flex w-[min(92vw,1280px)] items-center justify-between gap-4">
+    <p class="m-0 font-mono text-[0.64rem] md:text-[0.68rem] uppercase tracking-[0.13em] text-[var(--ink-muted)]">
+      En exhibición · Tocá para abrir
     </p>
     <span class="hidden sm:inline font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[var(--accent)]">
       Selección destacada
@@ -41,7 +41,7 @@ const doubled = [...items, ...items];
   </div>
 
   <div class="ribbon-viewport ribbon-mask relative w-full overflow-hidden">
-    <div class="ribbon-track gap-4 md:gap-5 px-2.5">
+    <div class="ribbon-track gap-3 md:gap-5 px-2.5">
       {doubled.map((foto, i) => (
         <button
           type="button"
@@ -52,9 +52,9 @@ const doubled = [...items, ...items];
         >
           <div
             class:list={[
-              'relative h-32 md:h-40 overflow-hidden rounded-[1px]',
+              'relative h-28 sm:h-32 md:h-40 overflow-hidden rounded-[1px]',
               foto.fondo === 'claro' ? 'bg-[var(--bg-cutout)] p-1.5' : 'bg-[var(--bg-mat)]',
-              foto.ancho && foto.alto && foto.ancho > foto.alto ? 'w-48 md:w-60' : 'w-28 md:w-36',
+              foto.ancho && foto.alto && foto.ancho > foto.alto ? 'w-40 sm:w-48 md:w-60' : 'w-24 sm:w-28 md:w-36',
             ]}
           >
             <img

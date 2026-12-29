@@ -14,46 +14,47 @@ const initial = featured[0];
 
 <section
   aria-labelledby="masthead-title"
-  class="relative mx-auto grid w-[min(92vw,1280px)] grid-cols-1 items-center gap-8 border-b border-[var(--rule)] py-8 md:min-h-[calc(100svh-4rem)] md:max-h-[860px] md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-16 md:py-10 md:[scroll-margin-top:4rem] md:[scroll-snap-align:start]"
+  class="relative mx-auto flex min-h-[calc(100svh-3.5rem)] w-[min(92vw,1280px)] flex-col justify-between gap-4 border-b border-[var(--rule)] py-4 sm:py-6 md:grid md:min-h-[calc(100svh-4rem)] md:max-h-[860px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 md:py-8 md:[scroll-margin-top:4rem] md:[scroll-snap-align:start]"
 >
-  <div class="relative z-10 min-w-0">
-    <p class="hero-reveal hero-reveal-1 mb-4 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)] tabular-nums">
-      Archivo familiar · {total} láminas · {gifs} GIFs
+  <!-- Texto editorial (compacto y equilibrado en celular, protagonista en PC) -->
+  <div class="relative z-10 min-w-0 shrink-0">
+    <p class="hero-reveal hero-reveal-1 mb-2 md:mb-4 font-mono text-[0.65rem] md:text-[0.72rem] font-medium uppercase tracking-[0.13em] text-[var(--ink-muted)] tabular-nums">
+      Archivo · {total} láminas · {gifs} GIFs
     </p>
 
     <h1
       id="masthead-title"
-      class="hero-reveal hero-reveal-2 m-0 mb-5 font-serif text-[clamp(3rem,6.2vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.032em] text-[var(--ink)] text-balance"
+      class="hero-reveal hero-reveal-2 m-0 mb-2.5 md:mb-5 font-serif text-[clamp(2.3rem,10vw,3.1rem)] md:text-[clamp(2.9rem,5.2vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.032em] text-[var(--ink)] text-balance"
     >
-      El álbum de<br /><em class="italic text-[var(--accent)]">Dulce</em>
+      El álbum de <em class="italic text-[var(--accent)] md:block">Dulce</em>
     </h1>
 
-    <p class="hero-reveal hero-reveal-3 m-0 mb-8 max-w-[44ch] text-[clamp(1rem,0.4vw+0.92rem,1.125rem)] leading-[1.6] text-[var(--ink-secondary)] text-pretty">
+    <p class="hero-reveal hero-reveal-3 m-0 mb-4 md:mb-8 max-w-[44ch] text-[0.92rem] md:text-[clamp(0.98rem,0.4vw+0.9rem,1.125rem)] leading-[1.5] md:leading-[1.6] text-[var(--ink-secondary)] text-pretty">
       Paseos, disfraces y los momentos que fuimos guardando juntos. Una galería simple para volver a mirarlos y sonreír.
     </p>
 
-    <div class="hero-reveal hero-reveal-4 flex flex-wrap items-center gap-5">
+    <div class="hero-reveal hero-reveal-4 flex flex-wrap items-center gap-3.5 md:gap-5">
       <a
         href="#archivo"
         data-magnetic="4"
-        class="magnetic-el inline-flex items-center gap-2.5 rounded-[3px] bg-[var(--btn-solid-bg)] px-5 py-3 text-[0.88rem] font-medium text-[var(--btn-solid-ink)] no-underline hover:opacity-90 active:scale-[0.97]"
+        class="magnetic-el inline-flex items-center gap-2 rounded-[3px] bg-[var(--btn-solid-bg)] px-4 py-2.5 md:px-5 md:py-3 text-[0.84rem] md:text-[0.88rem] font-medium text-[var(--btn-solid-ink)] no-underline hover:opacity-90 active:scale-[0.97]"
       >
         <span>Ver archivo</span>
-        <span aria-hidden="true" set:html={icons.arrowDown} />
+        <span aria-hidden="true" class="[&_svg]:size-4" set:html={icons.arrowDown} />
       </a>
 
       <button
         type="button"
         id="hero-slideshow-btn"
-        class="inline-flex items-center gap-1.5 border-b border-[var(--rule-strong)] py-1.5 text-[0.88rem] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+        class="inline-flex items-center gap-1.5 border-b border-[var(--rule-strong)] py-1 text-[0.84rem] md:text-[0.88rem] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
       >
-        Modo presentación
+        Presentación
       </button>
     </div>
   </div>
 
-  <!-- Lámina destacada con halo fotográfico adaptativo y marcas de registro -->
-  <figure class="hero-reveal hero-reveal-plate relative z-10 m-0 w-full max-w-[440px] md:justify-self-end md:w-[min(100%,440px,calc((100svh-4rem-140px)*0.94))]">
+  <!-- Lámina destacada: SIEMPRE completa sobre el primer pliegue (móvil, tablet y PC) -->
+  <figure class="hero-reveal hero-reveal-plate relative z-10 m-0 flex min-h-0 flex-1 flex-col justify-center w-full max-w-[440px] self-center md:block md:flex-initial md:justify-self-end md:w-[min(100%,440px,calc((100svh-4rem-140px)*0.92))]">
     <div
       id="hero-ambient-bleed"
       class="ambient-photo-bleed rounded-full"
@@ -66,33 +67,33 @@ const initial = featured[0];
       id="featured-plate-btn"
       data-magnetic="8"
       aria-label="Abrir lámina destacada"
-      class="magnetic-el group relative z-10 block w-full cursor-pointer border border-[var(--rule)] bg-[var(--bg-elevated)] p-3.5 shadow-[var(--shadow-print)] hover:border-[var(--rule-strong)]"
+      class="magnetic-el group relative z-10 block w-full cursor-pointer border border-[var(--rule)] bg-[var(--bg-elevated)] p-2.5 md:p-3.5 shadow-[var(--shadow-print)] hover:border-[var(--rule-strong)]"
     >
-      <span class="reg-mark top-1.5 left-1.5 border-t border-l" aria-hidden="true"></span>
-      <span class="reg-mark top-1.5 right-1.5 border-t border-r" aria-hidden="true"></span>
-      <span class="reg-mark bottom-1.5 left-1.5 border-b border-l" aria-hidden="true"></span>
-      <span class="reg-mark bottom-1.5 right-1.5 border-b border-r" aria-hidden="true"></span>
+      <span class="reg-mark top-1 left-1 md:top-1.5 md:left-1.5 border-t border-l" aria-hidden="true"></span>
+      <span class="reg-mark top-1 right-1 md:top-1.5 md:right-1.5 border-t border-r" aria-hidden="true"></span>
+      <span class="reg-mark bottom-1 left-1 md:bottom-1.5 md:left-1.5 border-b border-l" aria-hidden="true"></span>
+      <span class="reg-mark bottom-1 right-1 md:bottom-1.5 md:right-1.5 border-b border-r" aria-hidden="true"></span>
 
-      <div class="relative aspect-[4/4.2] max-h-[60svh] md:max-h-[calc(100svh-4rem-175px)] w-full overflow-hidden bg-[var(--bg-mat)]">
+      <div class="relative aspect-[4/3.8] max-h-[45svh] sm:max-h-[48svh] md:aspect-[4/4.2] md:max-h-[calc(100svh-4rem-175px)] w-full overflow-hidden bg-[var(--bg-mat)]">
         <img
           id="featured-plate-img"
           src={initial.thumbUrl}
           alt={initial.descripcion}
-          class="magnetic-img h-full w-full object-cover object-[center_25%] [&.is-swapping]:opacity-0"
+          class="magnetic-img h-full w-full object-cover object-[center_22%] [&.is-swapping]:opacity-0"
         />
         <span
           id="featured-plate-badge"
-          class="pointer-events-none absolute bottom-2.5 right-2.5 rounded-[2px] bg-[#141311]/70 px-2 py-0.5 font-mono text-[0.64rem] tabular-nums text-[#efeae1] backdrop-blur-sm"
+          class="pointer-events-none absolute bottom-2 right-2 md:bottom-2.5 md:right-2.5 rounded-[2px] bg-[#141311]/70 px-2 py-0.5 font-mono text-[0.62rem] md:text-[0.64rem] tabular-nums text-[#efeae1] backdrop-blur-sm"
         >
           N.º {initial.plate}
         </span>
       </div>
     </button>
 
-    <figcaption class="relative z-10 mt-3.5 flex items-baseline justify-between gap-4">
+    <figcaption class="relative z-10 mt-2.5 md:mt-3.5 flex items-baseline justify-between gap-3">
       <div class="flex min-w-0 flex-col gap-0.5">
-        <span id="daily-stamp" class="empty:hidden font-mono text-[0.64rem] font-medium uppercase tracking-[0.12em] text-[var(--accent)]"></span>
-        <p id="featured-plate-caption" class="m-0 truncate font-serif text-[1rem] italic text-[var(--ink-secondary)]">
+        <span id="daily-stamp" class="empty:hidden font-mono text-[0.6rem] md:text-[0.64rem] font-medium uppercase tracking-[0.12em] text-[var(--accent)]"></span>
+        <p id="featured-plate-caption" class="m-0 truncate font-serif text-[0.95rem] md:text-[1rem] italic text-[var(--ink-secondary)]">
           {initial.descripcion}
         </p>
       </div>

@@ -16,102 +16,111 @@ const { total } = Astro.props;
   hidden
   class="lightbox fixed inset-0 z-[1000] flex flex-col overflow-hidden bg-[var(--overlay-scrim)] text-[#efeae1]"
 >
-  <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3.5 md:px-8">
-    <div class="flex min-w-0 items-baseline gap-3">
-      <span id="lightbox-counter" class="shrink-0 font-mono text-[0.76rem] tabular-nums text-[#9e968a]">
+  <!-- Barra superior: en celular solo contador + título completo + cerrar (cero aplastamiento) -->
+  <div class="relative z-20 flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:py-3.5 md:px-8">
+    <div class="flex min-w-0 items-baseline gap-2.5 sm:gap-3">
+      <span id="lightbox-counter" class="shrink-0 font-mono text-[0.72rem] sm:text-[0.76rem] tabular-nums text-[#9e968a]">
         01 / {String(total).padStart(2, '0')}
       </span>
-      <h2 id="lightbox-title" class="m-0 truncate font-serif text-[clamp(1.05rem,1.5vw,1.35rem)] font-normal text-[#efeae1]">
+      <h2 id="lightbox-title" class="m-0 truncate font-serif text-[1.08rem] sm:text-[clamp(1.05rem,1.5vw,1.35rem)] font-normal text-[#efeae1]">
         Lámina
       </h2>
-      <span id="lightbox-category" class="hidden shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-[#9e968a] md:inline"></span>
+      <span id="lightbox-category" class="hidden shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-[#9e968a] lg:inline"></span>
     </div>
 
     <div class="flex shrink-0 items-center gap-1">
-      <a
-        id="lightbox-open-page"
-        href="#"
-        data-tooltip="Abrir página propia"
-        aria-label="Abrir página individual de esta lámina"
-        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white"
-        set:html={icons.expand}
-      />
-      <button
-        type="button"
-        id="lightbox-copy-link"
-        data-tooltip="Copiar enlace"
-        aria-label="Copiar enlace para compartir"
-        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
-        set:html={icons.link}
-      />
-      <button
-        type="button"
-        id="lightbox-flip"
-        data-tooltip="Dorso y nota (D)"
-        aria-label="Ver dorso de la foto"
-        aria-pressed="false"
-        class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-active]:text-[#d4955e] cursor-pointer"
-      >
-        <span aria-hidden="true" set:html={icons.flip} />
-        <span class="hidden md:inline" id="lb-flip-label">Dorso</span>
-      </button>
-      <button
-        type="button"
-        id="lightbox-postcard"
-        data-tooltip="Postal para compartir"
-        aria-label="Descargar postal para compartir"
-        class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
-      >
-        <span aria-hidden="true" set:html={icons.postcard} />
-        <span class="hidden md:inline">Postal</span>
-      </button>
-      <button
-        type="button"
-        id="lightbox-fav"
-        data-tooltip="Favorito (F)"
-        aria-label="Marcar como favorito"
-        aria-pressed="false"
-        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-fav]:text-[#e06767] cursor-pointer"
-        set:html={icons.heartOutline}
-      />
-      <button
-        type="button"
-        id="lightbox-play"
-        data-tooltip="Presentación (Espacio)"
-        aria-label="Iniciar o pausar presentación"
-        class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-active]:text-[#d4955e] cursor-pointer"
-      >
-        <span id="lb-play-icon" aria-hidden="true" set:html={icons.play} />
-        <span class="hidden md:inline" id="lb-play-label">Presentación</span>
-      </button>
-      <a
-        id="lightbox-download"
-        href="#"
-        download
-        data-tooltip="Descargar original"
-        aria-label="Descargar original"
-        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white"
-        set:html={icons.download}
-      />
+      <!-- Acciones de escritorio en barra superior -->
+      <div class="hidden sm:flex items-center gap-1">
+        <a
+          id="lightbox-open-page"
+          href="#"
+          data-tooltip="Abrir página propia"
+          aria-label="Abrir página individual de esta lámina"
+          class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white"
+          set:html={icons.expand}
+        />
+        <button
+          type="button"
+          data-lb-action="copy"
+          data-tooltip="Copiar enlace"
+          aria-label="Copiar enlace para compartir"
+          class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+          set:html={icons.link}
+        />
+        <button
+          type="button"
+          id="lightbox-flip"
+          data-lb-action="flip"
+          data-tooltip="Dorso y nota (D)"
+          aria-label="Ver dorso de la foto"
+          aria-pressed="false"
+          class="inline-flex h-9 w-9 lg:w-auto lg:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-active]:text-[#d4955e] cursor-pointer"
+        >
+          <span aria-hidden="true" set:html={icons.flip} />
+          <span class="hidden lg:inline" id="lb-flip-label">Dorso</span>
+        </button>
+        <button
+          type="button"
+          data-lb-action="postcard"
+          data-tooltip="Postal para compartir"
+          aria-label="Descargar postal para compartir"
+          class="inline-flex h-9 w-9 lg:w-auto lg:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+        >
+          <span aria-hidden="true" set:html={icons.postcard} />
+          <span class="hidden lg:inline">Postal</span>
+        </button>
+        <button
+          type="button"
+          id="lightbox-fav"
+          data-lb-action="fav"
+          data-tooltip="Favorito (F)"
+          aria-label="Marcar como favorito"
+          aria-pressed="false"
+          class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-fav]:text-[#e06767] cursor-pointer"
+          set:html={icons.heartOutline}
+        />
+        <button
+          type="button"
+          id="lightbox-play"
+          data-lb-action="play"
+          data-tooltip="Presentación (Espacio)"
+          aria-label="Iniciar o pausar presentación"
+          class="inline-flex h-9 w-9 lg:w-auto lg:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-active]:text-[#d4955e] cursor-pointer"
+        >
+          <span id="lb-play-icon" aria-hidden="true" set:html={icons.play} />
+          <span class="hidden lg:inline" id="lb-play-label">Presentación</span>
+        </button>
+        <a
+          id="lightbox-download"
+          href="#"
+          download
+          data-tooltip="Descargar original"
+          aria-label="Descargar original"
+          class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white"
+          set:html={icons.download}
+        />
+      </div>
+
       <button
         type="button"
         id="lightbox-close"
         data-tooltip="Cerrar (Esc)"
         data-tooltip-align="end"
         aria-label="Cerrar visor"
-        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+        class="inline-flex size-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
         set:html={icons.close}
       />
     </div>
   </div>
 
-  <div id="lightbox-stage" class="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-3 py-4 md:px-16 [touch-action:pan-y]">
+  <!-- Escenario central -->
+  <div id="lightbox-stage" class="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-3 py-3 sm:py-4 md:px-16 [touch-action:pan-y]">
     <div id="lb-ambient-backdrop" class="lb-ambient-backdrop" aria-hidden="true"></div>
     <button
       type="button"
       id="lightbox-prev"
       aria-label="Foto anterior"
-      class="absolute left-2 md:left-6 top-1/2 z-20 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
+      class="absolute left-2 md:left-6 top-1/2 z-20 flex size-9 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/65 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
       set:html={icons.arrowLeft}
     />
 
@@ -127,7 +136,7 @@ const { total } = Astro.props;
         </div>
 
         <div class="lb-face lb-face--back" aria-label="Dorso de la fotografía">
-          <div class="flex max-h-full min-h-[min(64vh,420px)] w-[min(88vw,520px)] flex-col gap-4 overflow-y-auto rounded-[3px] border border-[#1c1917]/15 bg-[#f5f0e8] p-6 md:p-9 text-[#1c1917] shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
+          <div class="flex max-h-full min-h-[min(56vh,390px)] w-[min(90vw,520px)] flex-col gap-3.5 sm:gap-4 overflow-y-auto rounded-[3px] border border-[#1c1917]/15 bg-[#f5f0e8] p-5 sm:p-8 text-[#1c1917] shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
             <div class="flex items-start justify-between gap-4 border-b border-[#1c1917]/15 pb-3">
               <span id="back-plate-num" class="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-[#6f675e]">
                 Lámina N.º 01
@@ -137,7 +146,7 @@ const { total } = Astro.props;
               </span>
             </div>
 
-            <h3 id="back-title" class="m-0 font-serif text-[clamp(1.4rem,2.4vw,1.85rem)] font-normal italic leading-tight text-[#1c1917]">
+            <h3 id="back-title" class="m-0 font-serif text-[clamp(1.35rem,2.4vw,1.85rem)] font-normal italic leading-tight text-[#1c1917]">
               Recuerdo
             </h3>
 
@@ -161,12 +170,12 @@ const { total } = Astro.props;
               <textarea
                 id="back-note-input"
                 placeholder="Escribí una línea para recordar este momento..."
-                class="ruled-textarea min-h-[115px] w-full resize-y border-0 border-b border-[#1c1917]/20 bg-transparent py-1 font-serif text-base text-[#1c1917] focus:border-[#9e472a] focus:outline-none"
+                class="ruled-textarea min-h-[100px] sm:min-h-[115px] w-full resize-y border-0 border-b border-[#1c1917]/20 bg-transparent py-1 font-serif text-base text-[#1c1917] focus:border-[#9e472a] focus:outline-none"
               ></textarea>
             </div>
 
             <div class="flex items-center justify-between gap-4 border-t border-[#1c1917]/12 pt-3">
-              <span id="back-save-status" class="font-mono text-[0.68rem] text-[#6f675e]">
+              <span id="back-save-status" class="font-mono text-[0.66rem] text-[#6f675e]">
                 Se guarda automáticamente
               </span>
               <button
@@ -186,15 +195,45 @@ const { total } = Astro.props;
       type="button"
       id="lightbox-next"
       aria-label="Foto siguiente"
-      class="absolute right-2 md:right-6 top-1/2 z-20 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
+      class="absolute right-2 md:right-6 top-1/2 z-20 flex size-9 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/65 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
       set:html={icons.arrowRight}
     />
 
-    <p id="lightbox-note" class="relative z-10 mt-3 max-w-[62ch] empty:hidden text-center font-serif text-[0.92rem] italic text-[#b7afa2]"></p>
+    <p id="lightbox-note" class="relative z-10 mt-2.5 max-w-[62ch] empty:hidden text-center font-serif text-[0.88rem] sm:text-[0.92rem] italic text-[#b7afa2]"></p>
   </div>
 
-  <div class="lightbox-bottom relative flex flex-col gap-2.5 border-t border-white/10 px-4 pb-3.5 pt-3 md:px-8">
+  <!-- Zona inferior -->
+  <div class="lightbox-bottom relative z-20 flex flex-col gap-2.5 border-t border-white/10 px-3 pb-3 pt-2.5 sm:px-8 sm:pb-3.5 sm:pt-3">
     <div id="slideshow-progress" class="absolute -top-px left-0 h-0.5 w-0 bg-[#d4955e] opacity-0 [&.is-running]:opacity-100" aria-hidden="true"></div>
+
+    <!-- Dock táctil para el pulgar (solo celular) -->
+    <div class="flex sm:hidden items-center justify-around gap-1 border-b border-white/10 pb-2">
+      <button type="button" data-lb-action="flip" aria-label="Dorso" class="flex flex-col items-center gap-0.5 rounded px-2 py-1 text-[#d6cfc2] [&.is-active]:text-[#d4955e] active:scale-95 cursor-pointer">
+        <span set:html={icons.flip} />
+        <span class="font-mono text-[0.58rem] uppercase tracking-wider">Dorso</span>
+      </button>
+      <button type="button" data-lb-action="postcard" aria-label="Postal" class="flex flex-col items-center gap-0.5 rounded px-2 py-1 text-[#d6cfc2] active:scale-95 cursor-pointer">
+        <span set:html={icons.postcard} />
+        <span class="font-mono text-[0.58rem] uppercase tracking-wider">Postal</span>
+      </button>
+      <button type="button" data-lb-action="fav" aria-label="Favorito" class="flex flex-col items-center gap-0.5 rounded px-2 py-1 text-[#d6cfc2] [&.is-fav]:text-[#e06767] active:scale-95 cursor-pointer">
+        <span class="lb-fav-icon" set:html={icons.heartOutline} />
+        <span class="font-mono text-[0.58rem] uppercase tracking-wider">Fav</span>
+      </button>
+      <button type="button" data-lb-action="play" aria-label="Presentación" class="flex flex-col items-center gap-0.5 rounded px-2 py-1 text-[#d6cfc2] [&.is-active]:text-[#d4955e] active:scale-95 cursor-pointer">
+        <span class="lb-play-icon-m" set:html={icons.play} />
+        <span class="font-mono text-[0.58rem] uppercase tracking-wider">Cine</span>
+      </button>
+      <button type="button" data-lb-action="copy" aria-label="Copiar enlace" class="flex flex-col items-center gap-0.5 rounded px-2 py-1 text-[#d6cfc2] active:scale-95 cursor-pointer">
+        <span set:html={icons.link} />
+        <span class="font-mono text-[0.58rem] uppercase tracking-wider">Link</span>
+      </button>
+      <a id="lightbox-download-m" href="#" download aria-label="Descargar original" class="flex flex-col items-center gap-0.5 rounded px-2 py-1 text-[#d6cfc2] no-underline active:scale-95">
+        <span set:html={icons.download} />
+        <span class="font-mono text-[0.58rem] uppercase tracking-wider">Bajar</span>
+      </a>
+    </div>
+
     <div id="lightbox-filmstrip" aria-label="Miniaturas" class="no-scrollbar mx-auto flex max-w-full items-center gap-1.5 overflow-x-auto scroll-smooth"></div>
     <div class="hidden md:flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono text-[0.68rem] text-[#8c8478]">
       <span><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">←</kbd><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">→</kbd> navegar</span>

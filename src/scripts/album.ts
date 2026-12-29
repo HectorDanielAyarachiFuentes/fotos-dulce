@@ -230,7 +230,7 @@ export function initAlbumPage() {
   };
 
   // --- Gallery render (Masonry equilibrado / Mesa de luz) ---
-  const getColCount = () => (window.innerWidth >= 980 ? 3 : window.innerWidth >= 560 ? 2 : 1);
+  const getColCount = () => (window.innerWidth >= 980 ? 3 : window.innerWidth >= 380 ? 2 : 1);
   let lastCols = getColCount();
 
   const observer = new IntersectionObserver(
@@ -257,21 +257,21 @@ export function initAlbumPage() {
 
     const aspect = foto.ancho && foto.alto ? `style="aspect-ratio: ${foto.ancho} / ${foto.alto};"` : '';
     const frameClass = foto.fondo === 'claro'
-      ? 'photo-frame relative w-full overflow-hidden rounded-[2px] bg-[var(--bg-cutout)] border border-[var(--rule)] p-3.5'
+      ? 'photo-frame relative w-full overflow-hidden rounded-[2px] bg-[var(--bg-cutout)] border border-[var(--rule)] p-2 sm:p-3.5'
       : 'photo-frame relative w-full overflow-hidden rounded-[2px] bg-[var(--bg-mat)]';
     const imgClass = foto.fondo === 'claro' ? 'photo-img block h-auto w-full object-contain' : 'photo-img block h-auto w-full object-cover';
 
     fig.innerHTML = `
       <div class="${frameClass}" ${foto.fondo === 'claro' ? 'data-cutout="true"' : ''}>
-        <button type="button" class="photo-fav-btn ${isFav ? 'is-fav' : ''} absolute right-2.5 top-2.5 z-10 flex size-[34px] items-center justify-center rounded-full bg-[#141311]/60 text-white backdrop-blur-sm hover:scale-105 active:scale-95 cursor-pointer [&_svg]:size-4" data-file="${foto.archivo}" aria-label="${isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}" aria-pressed="${isFav}">
+        <button type="button" class="photo-fav-btn ${isFav ? 'is-fav' : ''} absolute right-2 top-2 sm:right-2.5 sm:top-2.5 z-10 flex size-8 sm:size-[34px] items-center justify-center rounded-full bg-[#141311]/60 text-white backdrop-blur-sm hover:scale-105 active:scale-95 cursor-pointer [&_svg]:size-3.5 sm:[&_svg]:size-4" data-file="${foto.archivo}" aria-label="${isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}" aria-pressed="${isFav}">
           ${isFav ? icons.heart : icons.heartOutline}
         </button>
         <img class="${imgClass}" style="view-transition-name: plate-${foto.slug};${foto.ancho && foto.alto ? `aspect-ratio:${foto.ancho}/${foto.alto};` : ''}" loading="lazy" decoding="async" src="${foto.thumbUrl}" alt="${foto.descripcion}" ${aspect}>
       </div>
-      <figcaption class="mt-2.5 flex items-baseline justify-between gap-3 border-b border-transparent pb-2 transition-colors group-hover:border-[var(--rule-strong)]">
-        <h3 class="m-0 font-serif text-[1.03rem] font-normal leading-snug tracking-[-0.01em] text-[var(--ink)]">${foto.descripcion}</h3>
-        <span class="inline-flex shrink-0 items-baseline gap-2 font-mono text-[0.7rem] tabular-nums text-[var(--ink-muted)]">
-          ${foto.primaryTag ? `<span>${foto.primaryTag}</span>` : ''}
+      <figcaption class="mt-2 sm:mt-2.5 flex items-baseline justify-between gap-2 sm:gap-3 border-b border-transparent pb-1.5 sm:pb-2 transition-colors group-hover:border-[var(--rule-strong)]">
+        <h3 class="m-0 font-serif text-[0.92rem] sm:text-[1.03rem] font-normal leading-snug tracking-[-0.01em] text-[var(--ink)]">${foto.descripcion}</h3>
+        <span class="inline-flex shrink-0 items-baseline gap-1.5 sm:gap-2 font-mono text-[0.64rem] sm:text-[0.7rem] tabular-nums text-[var(--ink-muted)]">
+          ${foto.primaryTag ? `<span class="hidden sm:inline">${foto.primaryTag}</span>` : ''}
           <span>${foto.plate}</span>
         </span>
       </figcaption>
@@ -391,14 +391,14 @@ export function initAlbumPage() {
         observer.observe(el);
       });
     } else {
-      grid.className = 'masonry-grid flex items-start gap-5 md:gap-8';
+      grid.className = 'masonry-grid flex items-start gap-3.5 sm:gap-5 md:gap-8';
       const colCount = getColCount();
       lastCols = colCount;
       const cols: HTMLElement[] = [];
       const heights = new Array(colCount).fill(0);
       for (let i = 0; i < colCount; i++) {
         const col = document.createElement('div');
-        col.className = 'masonry-col flex min-w-0 flex-1 flex-col gap-8 md:gap-11';
+        col.className = 'masonry-col flex min-w-0 flex-1 flex-col gap-6 sm:gap-8 md:gap-11';
         grid.appendChild(col);
         cols.push(col);
       }
@@ -429,10 +429,15 @@ export function initAlbumPage() {
       btn.setAttribute('aria-selected', String(active));
     });
     const input = document.getElementById('album-search') as HTMLInputElement | null;
+    const inputM = document.getElementById('album-search-mobile') as HTMLInputElement | null;
     const clearBtn = document.getElementById('clear-search-btn');
+    const clearBtnM = document.getElementById('clear-search-mobile');
     if (input) input.value = searchQuery;
-    clearBtn?.classList.toggle('hidden', searchQuery.length === 0);
-    clearBtn?.classList.toggle('inline-flex', searchQuery.length > 0);
+    if (inputM) inputM.value = searchQuery;
+    [clearBtn, clearBtnM].forEach((b) => {
+      b?.classList.toggle('hidden', searchQuery.length === 0);
+      b?.classList.toggle('inline-flex', searchQuery.length > 0);
+    });
   };
 
   const applyViewMode = (mode: 'masonry' | 'contact', notify = true) => {
@@ -457,16 +462,12 @@ export function initAlbumPage() {
   const lbCounter = document.getElementById('lightbox-counter')!;
   const lbCat = document.getElementById('lightbox-category')!;
   const lbNote = document.getElementById('lightbox-note')!;
-  const lbFavBtn = document.getElementById('lightbox-fav')!;
-  const lbFlipBtn = document.getElementById('lightbox-flip')!;
   const lbFlipLabel = document.getElementById('lb-flip-label')!;
-  const lbPlayBtn = document.getElementById('lightbox-play')!;
   const lbPlayIcon = document.getElementById('lb-play-icon')!;
   const lbPlayLabel = document.getElementById('lb-play-label')!;
-  const lbDownload = document.getElementById('lightbox-download') as HTMLAnchorElement;
-  const lbOpenPage = document.getElementById('lightbox-open-page') as HTMLAnchorElement;
-  const lbCopyLink = document.getElementById('lightbox-copy-link')!;
-  const lbPostcard = document.getElementById('lightbox-postcard')!;
+  const lbDownload = document.getElementById('lightbox-download') as HTMLAnchorElement | null;
+  const lbDownloadM = document.getElementById('lightbox-download-m') as HTMLAnchorElement | null;
+  const lbOpenPage = document.getElementById('lightbox-open-page') as HTMLAnchorElement | null;
   const lbFilmstrip = document.getElementById('lightbox-filmstrip')!;
   const lbProgress = document.getElementById('slideshow-progress')!;
   const backPlateNum = document.getElementById('back-plate-num')!;
@@ -510,15 +511,22 @@ export function initAlbumPage() {
   const setFlipped = (val: boolean) => {
     isFlipped = val;
     lbFlipCard.classList.toggle('is-flipped', val);
-    lbFlipBtn.classList.toggle('is-active', val);
-    lbFlipBtn.setAttribute('aria-pressed', String(val));
+    document.querySelectorAll<HTMLElement>('[data-lb-action="flip"]').forEach((btn) => {
+      btn.classList.toggle('is-active', val);
+      btn.setAttribute('aria-pressed', String(val));
+    });
     lbFlipLabel.textContent = val ? 'Frente' : 'Dorso';
     if (val && isPlaying) stopSlideshow();
   };
 
   const updatePlayUI = () => {
-    lbPlayBtn.classList.toggle('is-active', isPlaying);
+    document.querySelectorAll<HTMLElement>('[data-lb-action="play"]').forEach((btn) => {
+      btn.classList.toggle('is-active', isPlaying);
+    });
     lbPlayIcon.innerHTML = isPlaying ? icons.pause : icons.play;
+    document.querySelectorAll('.lb-play-icon-m').forEach((el) => {
+      el.innerHTML = isPlaying ? icons.pause : icons.play;
+    });
     lbPlayLabel.textContent = isPlaying ? 'Pausar' : 'Presentación';
   };
 
@@ -577,9 +585,12 @@ export function initAlbumPage() {
 
   const syncLbFav = (archivo: string) => {
     const active = favs.has(archivo);
-    lbFavBtn.classList.toggle('is-fav', active);
-    lbFavBtn.innerHTML = active ? icons.heart : icons.heartOutline;
-    lbFavBtn.setAttribute('aria-pressed', String(active));
+    document.querySelectorAll<HTMLElement>('[data-lb-action="fav"]').forEach((btn) => {
+      btn.classList.toggle('is-fav', active);
+      btn.setAttribute('aria-pressed', String(active));
+      const iconTarget = btn.querySelector('.lb-fav-icon') || btn;
+      iconTarget.innerHTML = active ? icons.heart : icons.heartOutline;
+    });
   };
 
   const openLightbox = (index: number, autoPlay = false) => {
@@ -598,9 +609,15 @@ export function initAlbumPage() {
     lbTitle.textContent = foto.descripcion;
     const catText = foto.categorias.map((c) => CATEGORY_LABELS[c] || c).join(' · ');
     lbCat.textContent = foto.isGif ? `${catText} · GIF` : catText;
-    lbDownload.href = foto.imageUrl;
-    lbDownload.download = foto.archivo;
-    lbOpenPage.href = foto.pageUrl;
+    if (lbDownload) {
+      lbDownload.href = foto.imageUrl;
+      lbDownload.download = foto.archivo;
+    }
+    if (lbDownloadM) {
+      lbDownloadM.href = foto.imageUrl;
+      lbDownloadM.download = foto.archivo;
+    }
+    if (lbOpenPage) lbOpenPage.href = foto.pageUrl;
 
     const meta = getNoteMeta(foto);
     backPlateNum.textContent = `Lámina N.º ${foto.plate}`;
@@ -665,7 +682,7 @@ export function initAlbumPage() {
     }, 280);
   };
 
-  // Listeners Lightbox
+  // Listeners Lightbox (sincronizados en barra superior PC y dock táctil móvil)
   document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
   document.getElementById('lightbox-prev')?.addEventListener('click', () => {
     openLightbox(currentIdx - 1);
@@ -675,40 +692,51 @@ export function initAlbumPage() {
     openLightbox(currentIdx + 1);
     if (isPlaying) restartSlideCycle();
   });
-  lbPlayBtn.addEventListener('click', () => (isPlaying ? stopSlideshow() : startSlideshow()));
-  lbFlipBtn.addEventListener('click', () => setFlipped(!isFlipped));
   document.getElementById('back-return-btn')?.addEventListener('click', () => setFlipped(false));
-  lbFavBtn.addEventListener('click', () => {
-    const f = filteredPhotos[currentIdx];
-    if (!f) return;
-    toggleFav(f.archivo);
-    syncLbFav(f.archivo);
+
+  document.querySelectorAll<HTMLElement>('[data-lb-action="play"]').forEach((btn) => {
+    btn.addEventListener('click', () => (isPlaying ? stopSlideshow() : startSlideshow()));
   });
-  lbCopyLink.addEventListener('click', async () => {
-    const f = filteredPhotos[currentIdx];
-    if (!f) return;
-    const ok = await copyToClipboard(f.shareUrl);
-    showToast(ok ? 'Enlace copiado para compartir' : 'No se pudo copiar');
+  document.querySelectorAll<HTMLElement>('[data-lb-action="flip"]').forEach((btn) => {
+    btn.addEventListener('click', () => setFlipped(!isFlipped));
   });
-  lbPostcard.addEventListener('click', async () => {
-    const f = filteredPhotos[currentIdx];
-    if (!f) return;
-    const meta = getNoteMeta(f);
-    showToast('Generando postal…');
-    try {
-      const res = await generateAndSharePostcard({
-        imageUrl: f.imageUrl,
-        descripcion: f.descripcion,
-        plate: f.plate,
-        fondo: f.fondo,
-        fecha: meta.fecha,
-        nota: meta.nota,
-      });
-      if (res === 'downloaded') showToast('Postal descargada');
-      else if (res === 'shared') showToast('Postal compartida');
-    } catch {
-      showToast('No se pudo generar la postal');
-    }
+  document.querySelectorAll<HTMLElement>('[data-lb-action="fav"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = filteredPhotos[currentIdx];
+      if (!f) return;
+      toggleFav(f.archivo);
+      syncLbFav(f.archivo);
+    });
+  });
+  document.querySelectorAll<HTMLElement>('[data-lb-action="copy"]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const f = filteredPhotos[currentIdx];
+      if (!f) return;
+      const ok = await copyToClipboard(f.shareUrl);
+      showToast(ok ? 'Enlace copiado para compartir' : 'No se pudo copiar');
+    });
+  });
+  document.querySelectorAll<HTMLElement>('[data-lb-action="postcard"]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const f = filteredPhotos[currentIdx];
+      if (!f) return;
+      const meta = getNoteMeta(f);
+      showToast('Generando postal…');
+      try {
+        const res = await generateAndSharePostcard({
+          imageUrl: f.imageUrl,
+          descripcion: f.descripcion,
+          plate: f.plate,
+          fondo: f.fondo,
+          fecha: meta.fecha,
+          nota: meta.nota,
+        });
+        if (res === 'downloaded') showToast('Postal descargada');
+        else if (res === 'shared') showToast('Postal compartida');
+      } catch {
+        showToast('No se pudo generar la postal');
+      }
+    });
   });
 
   const handleNoteInput = () => {
@@ -824,21 +852,40 @@ export function initAlbumPage() {
   document.getElementById('hero-slideshow-btn')?.addEventListener('click', startSlide);
 
   const searchInput = document.getElementById('album-search') as HTMLInputElement | null;
+  const searchInputM = document.getElementById('album-search-mobile') as HTMLInputElement | null;
   const clearBtn = document.getElementById('clear-search-btn');
-  searchInput?.addEventListener('input', (e) => {
-    searchQuery = (e.target as HTMLInputElement).value.trim();
-    clearBtn?.classList.toggle('hidden', !searchQuery);
-    clearBtn?.classList.toggle('inline-flex', Boolean(searchQuery));
+  const clearBtnM = document.getElementById('clear-search-mobile');
+  const mobileSearchToggle = document.getElementById('mobile-search-toggle');
+  const mobileSearchDrawer = document.getElementById('mobile-search-drawer');
+
+  const applySearchValue = (val: string) => {
+    searchQuery = val.trim();
+    if (searchInput && searchInput.value !== val) searchInput.value = val;
+    if (searchInputM && searchInputM.value !== val) searchInputM.value = val;
+    [clearBtn, clearBtnM].forEach((b) => {
+      b?.classList.toggle('hidden', !searchQuery);
+      b?.classList.toggle('inline-flex', Boolean(searchQuery));
+    });
     renderGallery();
-  });
+  };
+
+  searchInput?.addEventListener('input', (e) => applySearchValue((e.target as HTMLInputElement).value));
+  searchInputM?.addEventListener('input', (e) => applySearchValue((e.target as HTMLInputElement).value));
   clearBtn?.addEventListener('click', () => {
-    if (!searchInput) return;
-    searchInput.value = '';
-    searchQuery = '';
-    clearBtn.classList.add('hidden');
-    clearBtn.classList.remove('inline-flex');
-    renderGallery();
-    searchInput.focus();
+    applySearchValue('');
+    searchInput?.focus();
+  });
+  clearBtnM?.addEventListener('click', () => {
+    applySearchValue('');
+    searchInputM?.focus();
+  });
+  mobileSearchToggle?.addEventListener('click', () => {
+    if (!mobileSearchDrawer) return;
+    const willOpen = mobileSearchDrawer.hidden;
+    mobileSearchDrawer.hidden = !willOpen;
+    mobileSearchToggle.classList.toggle('is-active', willOpen);
+    mobileSearchToggle.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) searchInputM?.focus();
   });
 
   // Tira viva y Selección del curador abren directo en el Lightbox

@@ -22,10 +22,10 @@ for (const photo of photos) {
 }
 ---
 
-<section aria-label="Galería de fotografías" class="mx-auto min-h-[50vh] w-[min(92vw,1280px)] pb-20 pt-8 md:pb-24 md:pt-12">
-  <div id="album-grid" class="masonry-grid flex items-start gap-5 md:gap-8">
+<section aria-label="Galería de fotografías" class="mx-auto min-h-[50vh] w-[min(92vw,1280px)] pb-16 pt-6 md:pb-24 md:pt-12">
+  <div id="album-grid" class="masonry-grid flex items-start gap-3.5 sm:gap-5 md:gap-8">
     {cols.map((colPhotos) => (
-      <div class="masonry-col flex min-w-0 flex-1 flex-col gap-8 md:gap-11">
+      <div class="masonry-col flex min-w-0 flex-1 flex-col gap-6 sm:gap-8 md:gap-11">
         {colPhotos.map((foto) => (
           <figure
             class="photo-item group is-visible m-0 cursor-pointer"
@@ -39,14 +39,14 @@ for (const photo of photos) {
               class:list={[
                 'photo-frame relative w-full overflow-hidden rounded-[2px]',
                 foto.fondo === 'claro'
-                  ? 'bg-[var(--bg-cutout)] border border-[var(--rule)] p-3.5'
+                  ? 'bg-[var(--bg-cutout)] border border-[var(--rule)] p-2 sm:p-3.5'
                   : 'bg-[var(--bg-mat)]',
               ]}
               data-cutout={foto.fondo === 'claro' ? 'true' : undefined}
             >
               <button
                 type="button"
-                class="photo-fav-btn absolute right-2.5 top-2.5 z-10 flex size-[34px] items-center justify-center rounded-full bg-[#141311]/60 text-white backdrop-blur-sm hover:scale-105 active:scale-95 cursor-pointer [&_svg]:size-4"
+                class="photo-fav-btn absolute right-2 top-2 sm:right-2.5 sm:top-2.5 z-10 flex size-8 sm:size-[34px] items-center justify-center rounded-full bg-[#141311]/60 text-white backdrop-blur-sm hover:scale-105 active:scale-95 cursor-pointer [&_svg]:size-3.5 sm:[&_svg]:size-4"
                 data-file={foto.archivo}
                 aria-label="Guardar en favoritos"
                 aria-pressed="false"
@@ -66,12 +66,12 @@ for (const photo of photos) {
               />
             </div>
 
-            <figcaption class="mt-2.5 flex items-baseline justify-between gap-3 border-b border-transparent pb-2 transition-colors group-hover:border-[var(--rule-strong)]">
-              <h3 class="m-0 font-serif text-[1.03rem] font-normal leading-snug tracking-[-0.01em] text-[var(--ink)]">
+            <figcaption class="mt-2 sm:mt-2.5 flex items-baseline justify-between gap-2 sm:gap-3 border-b border-transparent pb-1.5 sm:pb-2 transition-colors group-hover:border-[var(--rule-strong)]">
+              <h3 class="m-0 font-serif text-[0.92rem] sm:text-[1.03rem] font-normal leading-snug tracking-[-0.01em] text-[var(--ink)]">
                 {foto.descripcion}
               </h3>
-              <span class="inline-flex shrink-0 items-baseline gap-2 font-mono text-[0.7rem] tabular-nums text-[var(--ink-muted)]">
-                {foto.primaryTag && <span>{foto.primaryTag}</span>}
+              <span class="inline-flex shrink-0 items-baseline gap-1.5 sm:gap-2 font-mono text-[0.64rem] sm:text-[0.7rem] tabular-nums text-[var(--ink-muted)]">
+                {foto.primaryTag && <span class="hidden sm:inline">{foto.primaryTag}</span>}
                 <span>{foto.plate}</span>
               </span>
             </figcaption>
