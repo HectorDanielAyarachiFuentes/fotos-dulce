@@ -1,0 +1,93 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { SITE_ORIGIN, withBase, encodeAssetPath } from '../lib/photos';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = 'Dulce & Hector — Archivo Fotográfico',
+  description = 'Archivo fotográfico de Dulce & Hector: paseos, disfraces y los momentos que fuimos guardando juntos.',
+  ogImage = `${SITE_ORIGIN}${withBase(encodeAssetPath('assets/images/Dulce-corazones.jpg'))}`,
+  ogImageAlt = 'Dulce con corona y corazones',
+  canonicalPath = withBase(''),
+} = Astro.props;
+
+const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+
+    <meta name="description" content={description} />
+    <meta name="author" content="Hector Daniel Ayarachi Fuentes" />
+    <meta name="theme-color" content="#f5f0e8" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / WhatsApp / Telegram / Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Dulce & Hector — Archivo Fotográfico" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Tipografía editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231c1917%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23f5f0e8%22 font-family=%22Georgia,serif%22 font-style=%22italic%22>D</text></svg>"
+    />
+
+    <!-- Evitar flash de tema incorrecto -->
+    <script is:inline>
+      (() => {
+        const apply = () => {
+          const saved = localStorage.getItem('dulce_theme_v2') || 'light';
+          document.documentElement.setAttribute('data-theme', saved);
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+
+    <ClientRouter />
+  </head>
+
+  <body id="top">
+    <slot />
+
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="toast fixed left-1/2 bottom-6 z-[1200] rounded bg-[var(--ink)] px-4 py-2 font-mono text-xs tracking-wide text-[var(--bg)] shadow-xl pointer-events-none"
+    ></div>
+  </body>
+</html>

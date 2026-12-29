@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { ALL_PHOTOS, CATEGORY_LABELS, SITE_ORIGIN, withBase, type Photo } from '../../lib/photos';
+import { icons } from '../../lib/icons';
+
+export function getStaticPaths() {
+  return ALL_PHOTOS.map((photo, index) => ({
+    params: { slug: photo.slug },
+    props: {
+      photo,
+      prev: ALL_PHOTOS[(index - 1 + ALL_PHOTOS.length) % ALL_PHOTOS.length],
+      next: ALL_PHOTOS[(index + 1) % ALL_PHOTOS.length],
+      total: ALL_PHOTOS.length,
+    },
+  }));
+}
+
+interface Props {
+  photo: Photo;
+  prev: Photo;
+  next: Photo;
+  total: number;
+}
+
+const { photo, prev, next, total } = Astro.props;
+const catText = photo.categorias.map((c) => CATEGORY_LABELS[c] || c).join(' · ');
+const ogImageUrl = `${SITE_ORIGIN}${photo.imageUrl}`;
+const homeUrl = withBase('#archivo');
+---
+
+<BaseLayout
+  title={`${photo.descripcion} — Dulce & Hector`}
+  description={`Lámina N.º ${photo.plate} del archivo fotográfico de Dulce & Hector (${catText}).`}
+  ogImage={ogImageUrl}
+  ogImageAlt={photo.descripcion}
+  canonicalPath={photo.pageUrl}
+>
+  <Header showSearch={false} showSlideshow={false} backHref={withBase('')} />
+
+  <main class="mx-auto w-[min(92vw,1200px)] py-10 md:py-16">
+    <a
+      href={homeUrl}
+      class="mb-8 inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--accent)]"
+    >
+      <span aria-hidden="true" set:html={icons.arrowLeft} />
+      <span>Volver al archivo</span>
+    </a>
+
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
+      <!-- Lámina enmarcada con View Transition desde la galería -->
+      <div class="relative border border-[var(--rule)] bg-[var(--bg-elevated)] p-3 md:p-5 shadow-[var(--shadow-print)]">
+        <span class="reg-mark top-1.5 left-1.5 border-t border-l" aria-hidden="true"></span>
+        <span class="reg-mark top-1.5 right-1.5 border-t border-r" aria-hidden="true"></span>
+        <span class="reg-mark bottom-1.5 left-1.5 border-b border-l" aria-hidden="true"></span>
+        <span class="reg-mark bottom-1.5 right-1.5 border-b border-r" aria-hidden="true"></span>
+
+        <div
+          class:list={[
+            'flex items-center justify-center overflow-hidden rounded-[2px]',
+            photo.fondo === 'claro' ? 'bg-[var(--bg-cutout)] p-6' : 'bg-[var(--bg-mat)]',
+          ]}
+        >
+          <img
+            transition:name={`plate-${photo.slug}`}
+            src={photo.imageUrl}
+            alt={photo.descripcion}
+            class="block max-h-[75vh] w-auto max-w-full object-contain"
+          />
+        </div>
+      </div>
+
+      <!-- Ficha editorial + Nota personal editable -->
+      <aside class="flex flex-col gap-6">
+        <div class="border-b border-[var(--rule)] pb-5">
+          <div class="mb-2 flex items-center justify-between gap-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+            <span>Lámina N.º {photo.plate} / {String(total).padStart(2, '0')}</span>
+            <span class="text-[var(--accent)]">{photo.isGif ? 'GIF Animado' : 'Original'}</span>
+          </div>
+          <h1 class="m-0 mb-2 font-serif text-[clamp(2rem,3.6vw,2.75rem)] font-normal italic leading-[1.08] tracking-[-0.02em] text-[var(--ink)]">
+            {photo.descripcion}
+          </h1>
+          <p class="m-0 font-mono text-[0.74rem] text-[var(--ink-secondary)]">
+            {catText}
+            {photo.ancho && photo.alto && <span> · {photo.ancho} × {photo.alto} px</span>}
+          </p>
+        </div>
+
+        <!-- Acciones -->
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            id="detail-postcard-btn"
+            class="inline-flex items-center gap-2 rounded-[3px] bg-[var(--btn-solid-bg)] px-4 py-2.5 text-[0.84rem] font-medium text-[var(--btn-solid-ink)] transition-opacity hover:opacity-88 active:scale-[0.97] cursor-pointer"
+          >
+            <span aria-hidden="true" set:html={icons.postcard} />
+            <span>Postal</span>
+          </button>
+
+          <a
+            href={photo.imageUrl}
+            download={photo.archivo}
+            class="inline-flex items-center gap-2 rounded-[3px] border border-[var(--rule-strong)] px-4 py-2.5 text-[0.84rem] font-medium text-[var(--ink)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <span aria-hidden="true" set:html={icons.download} />
+            <span>Original</span>
+          </a>
+
+          <button
+            type="button"
+            id="detail-copy-btn"
+            class="inline-flex items-center gap-2 rounded-[3px] border border-[var(--rule-strong)] px-4 py-2.5 text-[0.84rem] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+          >
+            <span aria-hidden="true" set:html={icons.link} />
+            <span>Copiar link</span>
+          </button>
+
+          <button
+            type="button"
+            id="detail-fav-btn"
+            aria-pressed="false"
+            class="inline-flex items-center justify-center rounded-[3px] border border-[var(--rule-strong)] px-3 py-2.5 text-[var(--ink)] transition-colors hover:border-[var(--heart)] [&.is-fav]:border-[var(--heart)] [&.is-fav]:text-[var(--heart)] cursor-pointer"
+            aria-label="Marcar como favorito"
+            set:html={icons.heartOutline}
+          />
+        </div>
+
+        <!-- Reverso editable de postal -->
+        <div class="rounded-[3px] border border-[#1c1917]/15 bg-[#f5f0e8] p-5 text-[#1c1917] shadow-sm">
+          <div class="mb-3 flex items-center justify-between border-b border-[#1c1917]/12 pb-2">
+            <span class="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[#6f675e]">Nota del dorso</span>
+            <span id="detail-save-status" class="font-mono text-[0.65rem] text-[#6f675e]">Auto-guardado</span>
+          </div>
+          <label for="detail-date-input" class="block font-mono text-[0.64rem] uppercase tracking-[0.1em] text-[#6f675e]">
+            Fecha o época
+          </label>
+          <input
+            id="detail-date-input"
+            type="text"
+            placeholder="Ej. Invierno 2024, Parque..."
+            class="mb-3 w-full border-0 border-b border-[#1c1917]/20 bg-transparent py-1 font-serif text-base text-[#1c1917] focus:border-[#9e472a] focus:outline-none"
+          />
+          <label for="detail-note-input" class="block font-mono text-[0.64rem] uppercase tracking-[0.1em] text-[#6f675e]">
+            Dedicatoria o anécdota
+          </label>
+          <textarea
+            id="detail-note-input"
+            placeholder="Escribí una línea para recordar este momento..."
+            class="ruled-textarea min-h-[96px] w-full resize-y border-0 border-b border-[#1c1917]/20 bg-transparent py-1 font-serif text-base text-[#1c1917] focus:border-[#9e472a] focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Navegación anterior / siguiente -->
+        <nav aria-label="Navegar entre láminas" class="grid grid-cols-2 gap-4 border-t border-[var(--rule)] pt-5">
+          <a href={prev.pageUrl} class="group flex flex-col gap-1 no-underline">
+            <span class="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-[var(--ink-muted)]">← Anterior</span>
+            <span class="truncate font-serif text-[0.98rem] italic text-[var(--ink-secondary)] group-hover:text-[var(--accent)]">
+              {prev.descripcion}
+            </span>
+          </a>
+          <a href={next.pageUrl} class="group flex flex-col items-end gap-1 no-underline text-right">
+            <span class="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-[var(--ink-muted)]">Siguiente →</span>
+            <span class="max-w-full truncate font-serif text-[0.98rem] italic text-[var(--ink-secondary)] group-hover:text-[var(--accent)]">
+              {next.descripcion}
+            </span>
+          </a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <Footer total={total} />
+
+  <script
+    id="detail-photo-data"
+    type="application/json"
+    is:inline
+    set:html={JSON.stringify({
+      archivo: photo.archivo,
+      descripcion: photo.descripcion,
+      plate: photo.plate,
+      imageUrl: photo.imageUrl,
+      shareUrl: photo.shareUrl,
+      fondo: photo.fondo,
+      fecha: photo.fecha || '',
+      nota: photo.nota || '',
+    })}
+  />
+
+  <script>
+    import { icons } from '../../lib/icons';
+    import { generateAndSharePostcard } from '../../lib/postcard';
+    import {
+      initGlobalChrome,
+      loadFavorites,
+      saveFavorites,
+      loadNotes,
+      saveNotes,
+      showToast,
+      copyToClipboard,
+    } from '../../scripts/shared';
+
+    document.addEventListener('astro:page-load', () => {
+      initGlobalChrome();
+      const el = document.getElementById('detail-photo-data');
+      if (!el) return;
+      const p = JSON.parse(el.textContent || '{}');
+
+      const favs = loadFavorites();
+      const notes = loadNotes();
+      const curNote = notes[p.archivo] || {};
+
+      const dateInput = document.getElementById('detail-date-input') as HTMLInputElement | null;
+      const noteInput = document.getElementById('detail-note-input') as HTMLTextAreaElement | null;
+      const status = document.getElementById('detail-save-status');
+      if (dateInput) dateInput.value = curNote.fecha ?? p.fecha ?? '';
+      if (noteInput) noteInput.value = curNote.nota ?? p.nota ?? '';
+
+      const onEdit = () => {
+        notes[p.archivo] = { fecha: dateInput?.value.trim() || '', nota: noteInput?.value || '' };
+        saveNotes(notes);
+        if (status) status.textContent = 'Guardado ✓';
+      };
+      dateInput?.addEventListener('input', onEdit);
+      noteInput?.addEventListener('input', onEdit);
+
+      const favBtn = document.getElementById('detail-fav-btn');
+      const syncFav = () => {
+        const active = favs.has(p.archivo);
+        favBtn?.classList.toggle('is-fav', active);
+        if (favBtn) {
+          favBtn.innerHTML = active ? icons.heart : icons.heartOutline;
+          favBtn.setAttribute('aria-pressed', String(active));
+        }
+      };
+      syncFav();
+      favBtn?.addEventListener('click', () => {
+        if (favs.has(p.archivo)) {
+          favs.delete(p.archivo);
+          showToast('Quitada de favoritos');
+        } else {
+          favs.add(p.archivo);
+          showToast('Guardada en favoritos');
+        }
+        saveFavorites(favs);
+        syncFav();
+      });
+
+      document.getElementById('detail-copy-btn')?.addEventListener('click', async () => {
+        const ok = await copyToClipboard(p.shareUrl);
+        showToast(ok ? 'Enlace copiado para compartir' : 'No se pudo copiar');
+      });
+
+      document.getElementById('detail-postcard-btn')?.addEventListener('click', async () => {
+        showToast('Generando postal…');
+        try {
+          const res = await generateAndSharePostcard({
+            imageUrl: p.imageUrl,
+            descripcion: p.descripcion,
+            plate: p.plate,
+            fondo: p.fondo,
+            fecha: dateInput?.value.trim() || '',
+            nota: noteInput?.value || '',
+          });
+          if (res === 'downloaded') showToast('Postal descargada');
+          else if (res === 'shared') showToast('Postal compartida');
+        } catch {
+          showToast('No se pudo generar la postal');
+        }
+      });
+    });
+  </script>
+</BaseLayout>

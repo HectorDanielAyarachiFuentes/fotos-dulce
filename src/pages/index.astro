@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Masthead from '../components/Masthead.astro';
+import FilterBar from '../components/FilterBar.astro';
+import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Footer from '../components/Footer.astro';
+import { ALL_PHOTOS, getPhotoCounts, getFeaturedPhotos } from '../lib/photos';
+
+const counts = getPhotoCounts();
+const featured = getFeaturedPhotos();
+---
+
+<BaseLayout>
+  <Header showSearch={true} showSlideshow={true} />
+
+  <main>
+    <Masthead total={ALL_PHOTOS.length} gifs={counts.gifs} featured={featured} />
+    <FilterBar counts={counts} />
+    <Gallery photos={ALL_PHOTOS} />
+  </main>
+
+  <Footer total={ALL_PHOTOS.length} />
+  <Lightbox total={ALL_PHOTOS.length} />
+
+  <!-- Datos pre-renderizados para interactividad instantánea (0 fetch extra) -->
+  <script id="photos-data" type="application/json" is:inline set:html={JSON.stringify(ALL_PHOTOS)} />
+
+  <script>
+    import { initAlbumPage } from '../scripts/album';
+    document.addEventListener('astro:page-load', () => {
+      initAlbumPage();
+    });
+  </script>
+</BaseLayout>

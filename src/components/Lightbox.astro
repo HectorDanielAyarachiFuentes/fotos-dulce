@@ -1,0 +1,206 @@
+---
+import { icons } from '../lib/icons';
+
+interface Props {
+  total: number;
+}
+
+const { total } = Astro.props;
+---
+
+<div
+  id="album-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightbox-title"
+  hidden
+  class="lightbox fixed inset-0 z-[1000] flex flex-col bg-[var(--overlay-scrim)] text-[#efeae1]"
+>
+  <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3.5 md:px-8">
+    <div class="flex min-w-0 items-baseline gap-3">
+      <span id="lightbox-counter" class="shrink-0 font-mono text-[0.76rem] tabular-nums text-[#9e968a]">
+        01 / {String(total).padStart(2, '0')}
+      </span>
+      <h2 id="lightbox-title" class="m-0 truncate font-serif text-[clamp(1.05rem,1.5vw,1.35rem)] font-normal text-[#efeae1]">
+        Lámina
+      </h2>
+      <span id="lightbox-category" class="hidden shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-[#9e968a] md:inline"></span>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-1">
+      <a
+        id="lightbox-open-page"
+        href="#"
+        data-tooltip="Abrir página propia"
+        aria-label="Abrir página individual de esta lámina"
+        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white"
+        set:html={icons.expand}
+      />
+      <button
+        type="button"
+        id="lightbox-copy-link"
+        data-tooltip="Copiar enlace"
+        aria-label="Copiar enlace para compartir"
+        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+        set:html={icons.link}
+      />
+      <button
+        type="button"
+        id="lightbox-flip"
+        data-tooltip="Dorso y nota (D)"
+        aria-label="Ver dorso de la foto"
+        aria-pressed="false"
+        class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-active]:text-[#d4955e] cursor-pointer"
+      >
+        <span aria-hidden="true" set:html={icons.flip} />
+        <span class="hidden md:inline" id="lb-flip-label">Dorso</span>
+      </button>
+      <button
+        type="button"
+        id="lightbox-postcard"
+        data-tooltip="Postal para compartir"
+        aria-label="Descargar postal para compartir"
+        class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+      >
+        <span aria-hidden="true" set:html={icons.postcard} />
+        <span class="hidden md:inline">Postal</span>
+      </button>
+      <button
+        type="button"
+        id="lightbox-fav"
+        data-tooltip="Favorito (F)"
+        aria-label="Marcar como favorito"
+        aria-pressed="false"
+        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-fav]:text-[#e06767] cursor-pointer"
+        set:html={icons.heartOutline}
+      />
+      <button
+        type="button"
+        id="lightbox-play"
+        data-tooltip="Presentación (Espacio)"
+        aria-label="Iniciar o pausar presentación"
+        class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded text-[0.8rem] font-medium text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white [&.is-active]:text-[#d4955e] cursor-pointer"
+      >
+        <span id="lb-play-icon" aria-hidden="true" set:html={icons.play} />
+        <span class="hidden md:inline" id="lb-play-label">Presentación</span>
+      </button>
+      <a
+        id="lightbox-download"
+        href="#"
+        download
+        data-tooltip="Descargar original"
+        aria-label="Descargar original"
+        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white"
+        set:html={icons.download}
+      />
+      <button
+        type="button"
+        id="lightbox-close"
+        data-tooltip="Cerrar (Esc)"
+        data-tooltip-align="end"
+        aria-label="Cerrar visor"
+        class="inline-flex h-9 w-9 items-center justify-center rounded text-[#d6cfc2] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+        set:html={icons.close}
+      />
+    </div>
+  </div>
+
+  <div id="lightbox-stage" class="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-3 py-4 md:px-16 [touch-action:pan-y]">
+    <button
+      type="button"
+      id="lightbox-prev"
+      aria-label="Foto anterior"
+      class="absolute left-2 md:left-6 top-1/2 z-10 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
+      set:html={icons.arrowLeft}
+    />
+
+    <div id="lb-flip-scene" class="lb-flip-scene flex h-full min-h-0 w-full items-center justify-center">
+      <div id="lb-flip-card" class="lb-flip-card">
+        <div class="lb-face lb-face--front">
+          <img
+            id="lightbox-img"
+            src=""
+            alt=""
+            class="lightbox-image h-auto max-h-full w-auto max-w-full rounded-[2px] object-contain shadow-[0_30px_90px_rgba(0,0,0,0.65)] select-none"
+          />
+        </div>
+
+        <div class="lb-face lb-face--back" aria-label="Dorso de la fotografía">
+          <div class="flex max-h-full min-h-[min(64vh,420px)] w-[min(88vw,520px)] flex-col gap-4 overflow-y-auto rounded-[3px] border border-[#1c1917]/15 bg-[#f5f0e8] p-6 md:p-9 text-[#1c1917] shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
+            <div class="flex items-start justify-between gap-4 border-b border-[#1c1917]/15 pb-3">
+              <span id="back-plate-num" class="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-[#6f675e]">
+                Lámina N.º 01
+              </span>
+              <span class="rotate-3 border-[1.5px] border-[#9e472a] px-2 py-1 text-center font-mono text-[0.6rem] uppercase leading-tight tracking-[0.1em] text-[#9e472a] opacity-90">
+                D &amp; H<br />Archivo
+              </span>
+            </div>
+
+            <h3 id="back-title" class="m-0 font-serif text-[clamp(1.4rem,2.4vw,1.85rem)] font-normal italic leading-tight text-[#1c1917]">
+              Recuerdo
+            </h3>
+
+            <div class="flex flex-col gap-1">
+              <label for="back-date-input" class="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-[#6f675e]">
+                Fecha o época
+              </label>
+              <input
+                type="text"
+                id="back-date-input"
+                placeholder="Ej. Invierno 2024, Parque..."
+                autocomplete="off"
+                class="w-full border-0 border-b border-[#1c1917]/20 bg-transparent py-1.5 font-serif text-base text-[#1c1917] focus:border-[#9e472a] focus:outline-none"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col gap-1">
+              <label for="back-note-input" class="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-[#6f675e]">
+                Dedicatoria o anécdota
+              </label>
+              <textarea
+                id="back-note-input"
+                placeholder="Escribí una línea para recordar este momento..."
+                class="ruled-textarea min-h-[115px] w-full resize-y border-0 border-b border-[#1c1917]/20 bg-transparent py-1 font-serif text-base text-[#1c1917] focus:border-[#9e472a] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 border-t border-[#1c1917]/12 pt-3">
+              <span id="back-save-status" class="font-mono text-[0.68rem] text-[#6f675e]">
+                Se guarda automáticamente
+              </span>
+              <button
+                type="button"
+                id="back-return-btn"
+                class="border-b border-[#9e472a] pb-0.5 font-mono text-[0.72rem] text-[#9e472a] hover:opacity-75 cursor-pointer"
+              >
+                Volver a la foto ↻
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="lightbox-next"
+      aria-label="Foto siguiente"
+      class="absolute right-2 md:right-6 top-1/2 z-10 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
+      set:html={icons.arrowRight}
+    />
+
+    <p id="lightbox-note" class="mt-3 max-w-[62ch] empty:hidden text-center font-serif text-[0.92rem] italic text-[#b7afa2]"></p>
+  </div>
+
+  <div class="lightbox-bottom relative flex flex-col gap-2.5 border-t border-white/10 px-4 pb-3.5 pt-3 md:px-8">
+    <div id="slideshow-progress" class="absolute -top-px left-0 h-0.5 w-0 bg-[#d4955e] opacity-0 [&.is-running]:opacity-100" aria-hidden="true"></div>
+    <div id="lightbox-filmstrip" aria-label="Miniaturas" class="no-scrollbar mx-auto flex max-w-full items-center gap-1.5 overflow-x-auto scroll-smooth"></div>
+    <div class="hidden md:flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-mono text-[0.68rem] text-[#8c8478]">
+      <span><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">←</kbd><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">→</kbd> navegar</span>
+      <span><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">D</kbd> dorso</span>
+      <span><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">F</kbd> favorito</span>
+      <span><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">Espacio</kbd> presentación</span>
+      <span><kbd class="mr-1 rounded-[3px] border border-white/20 px-1.5 py-0.5 text-[0.65rem] text-[#d6cfc2]">Esc</kbd> cerrar</span>
+    </div>
+  </div>
+</div>

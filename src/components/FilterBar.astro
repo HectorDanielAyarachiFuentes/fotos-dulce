@@ -1,0 +1,84 @@
+---
+import { icons } from '../lib/icons';
+
+interface Props {
+  counts: Record<string, number>;
+}
+
+const { counts } = Astro.props;
+
+const tabs = [
+  { key: 'todas', label: 'Todas' },
+  { key: 'dulce', label: 'Dulce' },
+  { key: 'juntos', label: 'Juntos' },
+  { key: 'artisticas', label: 'Creativas' },
+  { key: 'hector', label: 'Hector' },
+  { key: 'luna', label: 'Luna' },
+  { key: 'gifs', label: 'GIFs' },
+  { key: 'favoritos', label: 'Favoritos' },
+];
+---
+
+<section
+  id="archivo"
+  aria-label="Filtrar fotografías"
+  class="mx-auto flex w-[min(92vw,1280px)] flex-col gap-2 border-b border-[var(--rule)] pt-5 md:flex-row md:items-end md:justify-between md:gap-6 [scroll-margin-top:4rem] [scroll-snap-align:start]"
+>
+  <div id="album-filters" role="tablist" class="no-scrollbar flex items-center gap-4 md:gap-7 overflow-x-auto">
+    {tabs.map((tab, i) => (
+      <button
+        type="button"
+        role="tab"
+        data-category={tab.key}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        class:list={[
+          'filter-tab inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap pb-3.5 pt-1 text-[0.9rem] transition-colors cursor-pointer hover:text-[var(--ink)]',
+          i === 0 ? 'active font-medium text-[var(--ink)]' : 'font-normal text-[var(--ink-muted)]',
+        ]}
+      >
+        <span>{tab.label}</span>
+        <span class="count font-mono text-[0.68rem] tabular-nums text-[var(--ink-muted)] [.active_&]:text-[var(--accent)]">
+          {counts[tab.key] ?? 0}
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <div class="flex shrink-0 items-center justify-between gap-4 border-t border-[var(--rule)] pb-3 pt-2 md:justify-end md:border-t-0 md:pb-3.5 md:pt-0">
+    <span id="result-count" class="whitespace-nowrap font-mono text-[0.72rem] tabular-nums text-[var(--ink-muted)]">
+      {counts.todas} de {counts.todas}
+    </span>
+
+    <div role="group" aria-label="Cambiar vista" class="inline-flex items-center gap-0.5 rounded border border-[var(--rule)] p-0.5">
+      <button
+        type="button"
+        id="view-masonry-btn"
+        data-view="masonry"
+        data-tooltip="Galería"
+        aria-label="Vista galería"
+        aria-pressed="true"
+        class="view-btn active inline-flex h-[26px] w-7 items-center justify-center rounded-[3px] text-[var(--ink-muted)] hover:text-[var(--ink)] [&.active]:bg-[var(--bg-mat)] [&.active]:text-[var(--ink)] transition-colors cursor-pointer [&_svg]:size-3.5"
+        set:html={icons.viewMasonry}
+      />
+      <button
+        type="button"
+        id="view-contact-btn"
+        data-view="contact"
+        data-tooltip="Mesa de luz"
+        aria-label="Vista mesa de luz"
+        aria-pressed="false"
+        class="view-btn inline-flex h-[26px] w-7 items-center justify-center rounded-[3px] text-[var(--ink-muted)] hover:text-[var(--ink)] [&.active]:bg-[var(--bg-mat)] [&.active]:text-[var(--ink)] transition-colors cursor-pointer [&_svg]:size-3.5"
+        set:html={icons.viewContact}
+      />
+    </div>
+
+    <button
+      type="button"
+      id="album-btn-random"
+      class="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[0.72rem] uppercase tracking-[0.08em] text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent)] cursor-pointer [&_svg]:size-3.5"
+    >
+      <span aria-hidden="true" set:html={icons.shuffle} />
+      <span>Al azar</span>
+    </button>
+  </div>
+</section>

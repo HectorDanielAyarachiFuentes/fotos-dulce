@@ -1,0 +1,99 @@
+---
+import type { Photo } from '../lib/photos';
+import { icons } from '../lib/icons';
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+
+// Distribución SSR inicial en 3 columnas equilibradas (0ms de espera, SEO + HTML completo)
+const colHeights = [0, 0, 0];
+const cols: Photo[][] = [[], [], []];
+
+for (const photo of photos) {
+  let target = 0;
+  if (colHeights[1] < colHeights[target]) target = 1;
+  if (colHeights[2] < colHeights[target]) target = 2;
+  cols[target].push(photo);
+  const ratio = photo.ancho && photo.alto ? photo.alto / photo.ancho : 1;
+  colHeights[target] += Math.min(Math.max(ratio, 0.55), 1.9) + 0.18;
+}
+---
+
+<section aria-label="Galería de fotografías" class="mx-auto min-h-[50vh] w-[min(92vw,1280px)] pb-20 pt-8 md:pb-24 md:pt-12">
+  <div id="album-grid" class="masonry-grid flex items-start gap-5 md:gap-8">
+    {cols.map((colPhotos) => (
+      <div class="masonry-col flex min-w-0 flex-1 flex-col gap-8 md:gap-11">
+        {colPhotos.map((foto) => (
+          <figure
+            class="photo-item group is-visible m-0 cursor-pointer"
+            role="button"
+            tabindex="0"
+            data-archivo={foto.archivo}
+            data-slug={foto.slug}
+            aria-label={`Abrir lámina: ${foto.descripcion}`}
+          >
+            <div
+              class:list={[
+                'photo-frame relative w-full overflow-hidden rounded-[2px]',
+                foto.fondo === 'claro'
+                  ? 'bg-[var(--bg-cutout)] border border-[var(--rule)] p-3.5'
+                  : 'bg-[var(--bg-mat)]',
+              ]}
+              data-cutout={foto.fondo === 'claro' ? 'true' : undefined}
+            >
+              <button
+                type="button"
+                class="photo-fav-btn absolute right-2.5 top-2.5 z-10 flex size-[34px] items-center justify-center rounded-full bg-[#141311]/60 text-white backdrop-blur-sm hover:scale-105 active:scale-95 cursor-pointer [&_svg]:size-4"
+                data-file={foto.archivo}
+                aria-label="Guardar en favoritos"
+                aria-pressed="false"
+                set:html={icons.heartOutline}
+              />
+              <img
+                transition:name={`plate-${foto.slug}`}
+                class:list={[
+                  'photo-img block h-auto w-full',
+                  foto.fondo === 'claro' ? 'object-contain' : 'object-cover',
+                ]}
+                loading="lazy"
+                decoding="async"
+                src={foto.thumbUrl}
+                alt={foto.descripcion}
+                style={foto.ancho && foto.alto ? `aspect-ratio: ${foto.ancho} / ${foto.alto};` : undefined}
+              />
+            </div>
+
+            <figcaption class="mt-2.5 flex items-baseline justify-between gap-3 border-b border-transparent pb-2 transition-colors group-hover:border-[var(--rule-strong)]">
+              <h3 class="m-0 font-serif text-[1.03rem] font-normal leading-snug tracking-[-0.01em] text-[var(--ink)]">
+                {foto.descripcion}
+              </h3>
+              <span class="inline-flex shrink-0 items-baseline gap-2 font-mono text-[0.7rem] tabular-nums text-[var(--ink-muted)]">
+                {foto.primaryTag && <span>{foto.primaryTag}</span>}
+                <span>{foto.plate}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <div id="album-empty" class="hidden py-20 text-center [&.visible]:block">
+    <h2 class="m-0 mb-2 font-serif text-[1.75rem] font-normal italic text-[var(--ink)]">
+      No encontramos láminas con ese criterio
+    </h2>
+    <p class="m-0 mb-6 text-[0.95rem] text-[var(--ink-muted)]">
+      Probá con otra palabra o volvé a mostrar todo el archivo.
+    </p>
+    <button
+      type="button"
+      id="reset-filters-btn"
+      class="border-b border-[var(--rule-strong)] py-1 text-[0.88rem] font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+    >
+      Mostrar todas las fotos
+    </button>
+  </div>
+</section>

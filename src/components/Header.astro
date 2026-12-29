@@ -1,0 +1,100 @@
+---
+import { icons } from '../lib/icons';
+import { withBase } from '../lib/photos';
+
+interface Props {
+  showSearch?: boolean;
+  showSlideshow?: boolean;
+  backHref?: string;
+}
+
+const { showSearch = true, showSlideshow = true, backHref } = Astro.props;
+const homeUrl = withBase('');
+const audioUrl = withBase('assets/audio/perrito-payaso-silla.mp3');
+---
+
+<header class="site-header sticky top-0 z-200 border-b border-[var(--rule)] bg-[var(--header-bg)] backdrop-blur-md transition-colors duration-300">
+  <div class="mx-auto flex min-h-16 w-[min(92vw,1280px)] flex-wrap items-center justify-between gap-x-6 gap-y-2.5 py-2.5 md:flex-nowrap">
+    <div class="flex items-center gap-4 shrink-0">
+      <a href={backHref || homeUrl} class="inline-flex items-baseline gap-2 no-underline group whitespace-nowrap">
+        <span class="font-serif text-[1.3rem] font-medium italic tracking-[-0.02em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+          Dulce &amp; Hector
+        </span>
+        <span class="hidden sm:inline font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          Archivo
+        </span>
+      </a>
+    </div>
+
+    <div class:list={['flex flex-1 items-center gap-3', showSearch ? 'w-full justify-between md:w-auto md:justify-end' : 'justify-end']}>
+      {showSearch && (
+        <label
+          for="album-search"
+          class="group relative flex flex-1 md:flex-initial md:w-60 md:focus-within:w-72 items-center border-b border-[var(--rule-strong)] focus-within:border-[var(--ink)] transition-all duration-300"
+        >
+          <span class="sr-only">Buscar fotos</span>
+          <span class="mr-2 text-[var(--ink-muted)] pointer-events-none [&_svg]:size-[15px]" set:html={icons.search} />
+          <input
+            type="search"
+            id="album-search"
+            placeholder="Buscar lámina..."
+            autocomplete="off"
+            class="w-full bg-transparent border-0 py-1.5 pr-6 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            aria-label="Limpiar búsqueda"
+            class="hidden absolute right-0 size-5 items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)] [&_svg]:size-3.5"
+            set:html={icons.close}
+          />
+        </label>
+      )}
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button
+          type="button"
+          id="music-toggle-btn"
+          data-tooltip="Música de fondo"
+          aria-label="Música de fondo"
+          class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded-md text-[0.82rem] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-mat)] hover:text-[var(--ink)] active:scale-95 transition-all cursor-pointer [&.is-active]:text-[var(--accent)]"
+        >
+          <span class="music-dot hidden size-1.5 rounded-full bg-current [.is-active_&]:inline-block" aria-hidden="true"></span>
+          <span id="music-icon-wrap" aria-hidden="true" set:html={icons.music} />
+          <span class="hidden md:inline whitespace-nowrap" id="music-label">Música</span>
+        </button>
+
+        {showSlideshow && (
+          <button
+            type="button"
+            id="slideshow-start-btn"
+            data-tooltip="Iniciar presentación"
+            aria-label="Iniciar presentación"
+            class="inline-flex h-9 w-9 md:w-auto md:px-2.5 items-center justify-center gap-1.5 rounded-md text-[0.82rem] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-mat)] hover:text-[var(--ink)] active:scale-95 transition-all cursor-pointer"
+          >
+            <span aria-hidden="true" set:html={icons.play} />
+            <span class="hidden md:inline whitespace-nowrap">Presentación</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          data-tooltip="Cambiar tema"
+          data-tooltip-align="end"
+          aria-label="Cambiar tema"
+          class="inline-flex size-9 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--bg-mat)] hover:text-[var(--ink)] active:scale-95 transition-all cursor-pointer"
+        >
+          <span class="dark:hidden" set:html={icons.moon} />
+          <span class="hidden dark:block" set:html={icons.sun} />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra hairline de progreso de scroll -->
+  <div id="scroll-progress" class="scroll-progress-bar h-[1.5px] w-full" aria-hidden="true"></div>
+
+  <!-- Audio persistente entre páginas con View Transitions -->
+  <audio id="album-audio" transition:persist="album-audio" loop preload="none" src={audioUrl}></audio>
+</header>

@@ -1,0 +1,96 @@
+---
+import { icons } from '../lib/icons';
+import type { Photo } from '../lib/photos';
+
+interface Props {
+  total: number;
+  gifs: number;
+  featured: Photo[];
+}
+
+const { total, gifs, featured } = Astro.props;
+const initial = featured[0];
+---
+
+<section
+  aria-labelledby="masthead-title"
+  class="mx-auto grid w-[min(92vw,1280px)] grid-cols-1 items-center gap-8 border-b border-[var(--rule)] py-8 md:min-h-[calc(100svh-4rem)] md:max-h-[860px] md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-16 md:py-10 md:[scroll-margin-top:4rem] md:[scroll-snap-align:start]"
+>
+  <div class="min-w-0">
+    <p class="mb-4 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)] tabular-nums">
+      Archivo familiar · {total} láminas · {gifs} GIFs
+    </p>
+
+    <h1
+      id="masthead-title"
+      class="m-0 mb-5 font-serif text-[clamp(2.85rem,5.8vw,5.1rem)] font-normal leading-[1.02] tracking-[-0.03em] text-[var(--ink)] text-balance"
+    >
+      El álbum de<br /><em class="italic text-[var(--accent)]">Dulce</em>
+    </h1>
+
+    <p class="m-0 mb-8 max-w-[44ch] text-[clamp(1rem,0.4vw+0.92rem,1.125rem)] leading-[1.6] text-[var(--ink-secondary)] text-pretty">
+      Paseos, disfraces y los momentos que fuimos guardando juntos. Un archivo simple para volver a mirarlos cuando den ganas.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-5">
+      <a
+        href="#archivo"
+        data-magnetic="4"
+        class="magnetic-el inline-flex items-center gap-2.5 rounded-[3px] bg-[var(--btn-solid-bg)] px-5 py-3 text-[0.88rem] font-medium text-[var(--btn-solid-ink)] no-underline hover:opacity-90 active:scale-[0.97]"
+      >
+        <span>Ver archivo</span>
+        <span aria-hidden="true" set:html={icons.arrowDown} />
+      </a>
+
+      <button
+        type="button"
+        id="hero-slideshow-btn"
+        class="inline-flex items-center gap-1.5 border-b border-[var(--rule-strong)] py-1.5 text-[0.88rem] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+      >
+        Modo presentación
+      </button>
+    </div>
+  </div>
+
+  <!-- Lámina destacada con marcas de registro y efecto magnético sutil -->
+  <figure class="m-0 w-full max-w-[440px] md:justify-self-end md:w-[min(100%,440px,calc((100svh-4rem-140px)*0.94))]">
+    <button
+      type="button"
+      id="featured-plate-btn"
+      data-magnetic="8"
+      aria-label="Abrir lámina destacada"
+      class="magnetic-el group relative block w-full cursor-pointer border border-[var(--rule)] bg-[var(--bg-elevated)] p-3.5 shadow-[var(--shadow-print)] hover:border-[var(--rule-strong)]"
+    >
+      <!-- Marcas de registro estilo galería impresa -->
+      <span class="reg-mark top-1.5 left-1.5 border-t border-l" aria-hidden="true"></span>
+      <span class="reg-mark top-1.5 right-1.5 border-t border-r" aria-hidden="true"></span>
+      <span class="reg-mark bottom-1.5 left-1.5 border-b border-l" aria-hidden="true"></span>
+      <span class="reg-mark bottom-1.5 right-1.5 border-b border-r" aria-hidden="true"></span>
+
+      <div class="relative aspect-[4/4.2] max-h-[60svh] md:max-h-[calc(100svh-4rem-175px)] w-full overflow-hidden bg-[var(--bg-mat)]">
+        <img
+          id="featured-plate-img"
+          src={initial.thumbUrl}
+          alt={initial.descripcion}
+          class="magnetic-img h-full w-full object-cover object-[center_25%] [&.is-swapping]:opacity-0"
+        />
+      </div>
+    </button>
+
+    <figcaption class="mt-3.5 flex items-baseline justify-between gap-4">
+      <div class="flex min-w-0 flex-col gap-0.5">
+        <span id="daily-stamp" class="empty:hidden font-mono text-[0.64rem] font-medium uppercase tracking-[0.12em] text-[var(--accent)]"></span>
+        <p id="featured-plate-caption" class="m-0 font-serif text-[1rem] italic text-[var(--ink-secondary)] truncate">
+          {initial.descripcion}
+        </p>
+      </div>
+
+      <div
+        id="featured-switcher"
+        role="group"
+        aria-label="Láminas destacadas"
+        class="flex shrink-0 items-center gap-2.5"
+      ></div>
+    </figcaption>
+  </figure>
+</section>
