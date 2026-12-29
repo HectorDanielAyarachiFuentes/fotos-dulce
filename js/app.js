@@ -307,6 +307,14 @@ class DulceAlbumApp {
         document.getElementById('slideshow-start-btn')?.addEventListener('click', startSlideshow);
         document.getElementById('hero-slideshow-btn')?.addEventListener('click', startSlideshow);
 
+        // Volver arriba suavemente (evita el bug de #top en headers sticky)
+        document.querySelectorAll('a[href="#top"]').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
         // Al azar (sin confeti)
         document.getElementById('album-btn-random')?.addEventListener('click', () => {
             if (this.fotosFiltradas.length === 0) return;
