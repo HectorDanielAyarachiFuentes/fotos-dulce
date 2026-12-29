@@ -14,7 +14,7 @@ const { total } = Astro.props;
   aria-modal="true"
   aria-labelledby="lightbox-title"
   hidden
-  class="lightbox fixed inset-0 z-[1000] flex flex-col bg-[var(--overlay-scrim)] text-[#efeae1]"
+  class="lightbox fixed inset-0 z-[1000] flex flex-col overflow-hidden bg-[var(--overlay-scrim)] text-[#efeae1]"
 >
   <div class="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3.5 md:px-8">
     <div class="flex min-w-0 items-baseline gap-3">
@@ -111,18 +111,18 @@ const { total } = Astro.props;
       type="button"
       id="lightbox-prev"
       aria-label="Foto anterior"
-      class="absolute left-2 md:left-6 top-1/2 z-10 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
+      class="absolute left-2 md:left-6 top-1/2 z-20 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
       set:html={icons.arrowLeft}
     />
 
-    <div id="lb-flip-scene" class="lb-flip-scene relative z-10 flex h-full min-h-0 w-full items-center justify-center">
+    <div id="lb-flip-scene" class="lb-flip-scene relative z-10 flex min-h-0 min-w-0 w-full flex-1 items-center justify-center overflow-hidden">
       <div id="lb-flip-card" class="lb-flip-card">
         <div class="lb-face lb-face--front">
           <img
             id="lightbox-img"
             src=""
             alt=""
-            class="lightbox-image h-auto max-h-full w-auto max-w-full rounded-[2px] object-contain shadow-[0_30px_90px_rgba(0,0,0,0.65)] select-none"
+            class="lightbox-image block max-h-full max-w-full h-auto w-auto rounded-[2px] object-contain shadow-[0_30px_90px_rgba(0,0,0,0.65)] select-none"
           />
         </div>
 
@@ -186,7 +186,7 @@ const { total } = Astro.props;
       type="button"
       id="lightbox-next"
       aria-label="Foto siguiente"
-      class="absolute right-2 md:right-6 top-1/2 z-10 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
+      class="absolute right-2 md:right-6 top-1/2 z-20 flex size-10 md:size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0e0d0b]/60 md:bg-white/10 text-[#efeae1] transition-all hover:bg-white/20 hover:scale-105 active:scale-95 cursor-pointer"
       set:html={icons.arrowRight}
     />
 
