@@ -118,7 +118,10 @@
                     </div>
                 </button>
                 <figcaption class="featured-plate-footer">
-                    <p class="featured-plate-caption" id="featured-plate-caption">Juntos siempre</p>
+                    <div class="featured-plate-text">
+                        <span class="daily-stamp" id="daily-stamp"></span>
+                        <p class="featured-plate-caption" id="featured-plate-caption">Juntos siempre</p>
+                    </div>
                     <div class="featured-plate-switcher" id="featured-switcher" role="group"
                         aria-label="Láminas destacadas"></div>
                 </figcaption>
@@ -156,6 +159,12 @@
 
             <div class="filter-meta">
                 <span class="filter-result-count" id="result-count"></span>
+                <div class="view-toggle" role="group" aria-label="Cambiar vista">
+                    <button type="button" class="view-btn active" id="view-masonry-btn" data-view="masonry"
+                        data-tooltip="Galería" aria-label="Vista galería" aria-pressed="true"></button>
+                    <button type="button" class="view-btn" id="view-contact-btn" data-view="contact"
+                        data-tooltip="Mesa de luz" aria-label="Vista mesa de luz" aria-pressed="false"></button>
+                </div>
                 <button type="button" class="random-link" id="album-btn-random">
                     <span id="shuffle-icon-wrap" aria-hidden="true"></span>
                     <span>Al azar</span>
@@ -190,6 +199,16 @@
             </div>
 
             <div class="lightbox-actions">
+                <button type="button" class="lb-btn" id="lightbox-flip" data-tooltip="Dorso y nota (D)"
+                    aria-label="Ver dorso de la foto" aria-pressed="false">
+                    <span id="lb-flip-icon" aria-hidden="true"></span>
+                    <span class="btn-label" id="lb-flip-label">Dorso</span>
+                </button>
+                <button type="button" class="lb-btn" id="lightbox-postcard" data-tooltip="Postal para compartir"
+                    aria-label="Descargar postal para compartir">
+                    <span id="lb-postcard-icon" aria-hidden="true"></span>
+                    <span class="btn-label">Postal</span>
+                </button>
                 <button type="button" class="lb-btn lb-btn--square" id="lightbox-fav" data-tooltip="Favorito (F)"
                     aria-label="Marcar como favorito"></button>
                 <button type="button" class="lb-btn" id="lightbox-play" data-tooltip="Presentación (Espacio)"
@@ -197,10 +216,9 @@
                     <span id="lb-play-icon" aria-hidden="true"></span>
                     <span class="btn-label" id="lb-play-label">Presentación</span>
                 </button>
-                <a href="#" class="lb-btn" id="lightbox-download" download data-tooltip="Descargar original"
-                    aria-label="Descargar original">
+                <a href="#" class="lb-btn lb-btn--square" id="lightbox-download" download
+                    data-tooltip="Descargar original" aria-label="Descargar original">
                     <span id="lb-download-icon" aria-hidden="true"></span>
-                    <span class="btn-label">Original</span>
                 </a>
                 <button type="button" class="lb-btn lb-btn--square" id="lightbox-close" data-tooltip="Cerrar (Esc)"
                     data-tooltip-align="end" aria-label="Cerrar visor"></button>
@@ -210,7 +228,39 @@
         <div class="lightbox-stage" id="lightbox-stage">
             <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev"
                 aria-label="Foto anterior"></button>
-            <img src="" alt="" id="lightbox-img" class="lightbox-image">
+
+            <div class="lb-flip-scene" id="lb-flip-scene">
+                <div class="lb-flip-card" id="lb-flip-card">
+                    <div class="lb-face lb-face--front">
+                        <img src="" alt="" id="lightbox-img" class="lightbox-image">
+                    </div>
+                    <div class="lb-face lb-face--back" aria-label="Dorso de la fotografía">
+                        <div class="postcard-back">
+                            <div class="postcard-back-head">
+                                <span class="postcard-plate" id="back-plate-num">Lámina N.º 01</span>
+                                <span class="postcard-stamp">D &amp; H<br>Archivo</span>
+                            </div>
+                            <h3 class="postcard-back-title" id="back-title">Recuerdo</h3>
+                            <div class="postcard-field">
+                                <label for="back-date-input">Fecha o época</label>
+                                <input type="text" id="back-date-input" placeholder="Ej. Invierno 2024, Parque..."
+                                    autocomplete="off">
+                            </div>
+                            <div class="postcard-field postcard-field--grow">
+                                <label for="back-note-input">Dedicatoria o anécdota</label>
+                                <textarea id="back-note-input"
+                                    placeholder="Escribí una línea para recordar este momento..."></textarea>
+                            </div>
+                            <div class="postcard-back-foot">
+                                <span class="postcard-save-status" id="back-save-status">Se guarda automáticamente</span>
+                                <button type="button" class="postcard-return-btn" id="back-return-btn">Volver a la foto
+                                    ↻</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next"
                 aria-label="Foto siguiente"></button>
             <p class="lightbox-note" id="lightbox-note"></p>
@@ -221,6 +271,7 @@
             <div class="lightbox-filmstrip" id="lightbox-filmstrip" aria-label="Miniaturas"></div>
             <div class="lightbox-hints">
                 <span><kbd>←</kbd><kbd>→</kbd> navegar</span>
+                <span><kbd>D</kbd> dorso</span>
                 <span><kbd>F</kbd> favorito</span>
                 <span><kbd>Espacio</kbd> presentación</span>
                 <span><kbd>Esc</kbd> cerrar</span>

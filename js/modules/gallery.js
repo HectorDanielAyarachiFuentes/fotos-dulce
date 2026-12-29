@@ -1,6 +1,7 @@
 /**
- * Galería Masonry Editorial equilibrada (orden de lectura izquierda → derecha)
- * Respeta las proporciones reales de cada fotografía y soporta teclado.
+ * Galería Editorial con dos vistas:
+ * - 'masonry': columnas equilibradas izquierda → derecha con proporciones reales
+ * - 'contact': hoja de contacto / mesa de luz estilo fotógrafo
  */
 import { icons } from './icons.js';
 
@@ -21,11 +22,19 @@ export class GalleryGrid {
 
         this.currentPhotos = [];
         this.favManager = null;
+        this.viewMode = 'masonry';
         this.currentCols = this.getColumnCount();
         this.observer = null;
 
         this.initObserver();
         this.bindResize();
+    }
+
+    setViewMode(mode) {
+        this.viewMode = mode === 'contact' ? 'contact' : 'masonry';
+        if (this.currentPhotos.length > 0 && this.favManager) {
+            this.render(this.currentPhotos, this.favManager);
+        }
     }
 
     getColumnCount() {
@@ -44,7 +53,7 @@ export class GalleryGrid {
                 }
             });
         }, {
-            threshold: 0.05,
+            threshold: 0.04,
             rootMargin: '80px 0px'
         });
     }
@@ -52,6 +61,7 @@ export class GalleryGrid {
     bindResize() {
         let timer = null;
         window.addEventListener('resize', () => {
+            if (this.viewMode !== 'masonry') return;
             clearTimeout(timer);
             timer = setTimeout(() => {
                 const nextCols = this.getColumnCount();
@@ -65,7 +75,7 @@ export class GalleryGrid {
         });
     }
 
-    createFigure(foto, index, favManager) {
+    createMasonryFigure(foto, index, favManager) {
         const figure = document.createElement('figure');
         figure.className = 'photo-item';
         figure.setAttribute('role', 'button');
@@ -79,7 +89,6 @@ export class GalleryGrid {
         const thumbSrc = foto.miniatura || `assets/images/${foto.archivo}`;
         const fallbackSrc = `assets/images/${foto.archivo}`;
 
-        // Etiqueta discreta: solo GIF si es animado, o la categoría principal si no es "dulce"
         let secondaryTag = '';
         if (isGif) {
             secondaryTag = 'GIF';
@@ -119,21 +128,10 @@ export class GalleryGrid {
             });
         }
 
-        const handleFavToggle = () => {
-            const nuevoEstado = this.onToggleFav(foto.archivo);
-            const btn = figure.querySelector('.photo-fav-btn');
-            if (btn) {
-                btn.classList.toggle('is-fav', nuevoEstado);
-                btn.setAttribute('aria-pressed', String(nuevoEstado));
-                btn.setAttribute('aria-label', nuevoEstado ? 'Quitar de favoritos' : 'Guardar en favoritos');
-                btn.innerHTML = nuevoEstado ? icons.heart : icons.heartOutline;
-            }
-        };
-
         figure.addEventListener('click', (e) => {
             if (e.target.closest('.photo-fav-btn')) {
                 e.stopPropagation();
-                handleFavToggle();
+                this.onToggleFav(foto.archivo);
                 return;
             }
             this.onOpenPhoto(index);
@@ -150,15 +148,56 @@ export class GalleryGrid {
         return figure;
     }
 
+    createContactItem(foto, index, favManager) {
+        const figure = document.createElement('figure');
+        figure.className = 'contact-item';
+        figure.setAttribute('role', 'button');
+        figure.setAttribute('tabindex', '0');
+        figure.setAttribute('aria-label', `Abrir lámina: ${foto.descripcion}`);
+        figure.dataset.archivo = foto.archivo;
+
+        const isFav = favManager.has(foto.archivo);
+        const plateNum = String(foto._num ?? index + 1).padStart(2, '0');
+        const thumbSrc = foto.miniatura || `assets/images/${foto.archivo}`;
+        const cutoutAttr = foto.fondo === 'claro' ? 'data-cutout="true"' : '';
+
+        figure.innerHTML = `
+            <div class="contact-frame" ${cutoutAttr}>
+                <img class="contact-img" loading="lazy" decoding="async" src="${thumbSrc}" alt="${foto.descripcion}">
+            </div>
+            <figcaption class="contact-meta">
+                <span>${plateNum}</span>
+                <span class="contact-name">${foto.descripcion}</span>
+                <span class="contact-fav-dot" ${isFav ? '' : 'hidden'}>♥</span>
+            </figcaption>
+        `;
+
+        figure.addEventListener('click', () => this.onOpenPhoto(index));
+        figure.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.onOpenPhoto(index);
+            }
+        });
+
+        return figure;
+    }
+
     updateFavoriteState(archivo, isFav) {
-        const fig = this.container?.querySelector(`.photo-item[data-archivo="${CSS.escape(archivo)}"]`);
+        const esc = CSS.escape(archivo);
+        const fig = this.container?.querySelector(`[data-archivo="${esc}"]`);
         if (!fig) return;
+
         const btn = fig.querySelector('.photo-fav-btn');
-        if (!btn) return;
-        btn.classList.toggle('is-fav', isFav);
-        btn.setAttribute('aria-pressed', String(isFav));
-        btn.setAttribute('aria-label', isFav ? 'Quitar de favoritos' : 'Guardar en favoritos');
-        btn.innerHTML = isFav ? icons.heart : icons.heartOutline;
+        if (btn) {
+            btn.classList.toggle('is-fav', isFav);
+            btn.setAttribute('aria-pressed', String(isFav));
+            btn.setAttribute('aria-label', isFav ? 'Quitar de favoritos' : 'Guardar en favoritos');
+            btn.innerHTML = isFav ? icons.heart : icons.heartOutline;
+        }
+
+        const dot = fig.querySelector('.contact-fav-dot');
+        if (dot) dot.hidden = !isFav;
     }
 
     render(photos, favManager) {
@@ -172,6 +211,17 @@ export class GalleryGrid {
         }
         this.emptyState?.classList.remove('visible');
 
+        if (this.viewMode === 'contact') {
+            this.container.className = 'contact-sheet';
+            photos.forEach((foto, index) => {
+                const item = this.createContactItem(foto, index, favManager);
+                this.container.appendChild(item);
+                this.observer.observe(item);
+            });
+            return;
+        }
+
+        this.container.className = 'masonry-grid';
         const colCount = this.getColumnCount();
         this.currentCols = colCount;
 
@@ -185,7 +235,6 @@ export class GalleryGrid {
             columns.push(col);
         }
 
-        // Distribución equilibrada estimando la altura relativa de cada lámina
         photos.forEach((foto, index) => {
             let targetCol = 0;
             for (let c = 1; c < colCount; c++) {
@@ -194,11 +243,10 @@ export class GalleryGrid {
                 }
             }
 
-            const figure = this.createFigure(foto, index, favManager);
+            const figure = this.createMasonryFigure(foto, index, favManager);
             columns[targetCol].appendChild(figure);
 
             const ratio = (foto.ancho && foto.alto) ? (foto.alto / foto.ancho) : 1;
-            // Estimamos proporción visual + margen de epígrafe para equilibrar columnas
             colHeights[targetCol] += Math.min(Math.max(ratio, 0.55), 1.9) + 0.18;
 
             this.observer.observe(figure);

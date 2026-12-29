@@ -1330,4 +1330,362 @@ button {
   transform: translateX(-50%) translateY(0);
 }
 
+/* --------------------------------------------------------------------------
+   Mejoras originales: Lámina del día, Mesa de luz, Dorso 3D & Modo Cine
+   -------------------------------------------------------------------------- */
+.featured-plate-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.daily-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.daily-stamp:empty {
+  display: none;
+}
+
+/* Switcher de vista: Galería / Mesa de luz */
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.view-btn {
+  width: 28px;
+  height: 26px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.view-btn .svg-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.view-btn:hover {
+  color: var(--ink);
+}
+
+.view-btn.active {
+  background: var(--bg-mat);
+  color: var(--ink);
+}
+
+/* Vista Mesa de luz (Hoja de contacto fotográfica) */
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+@media (max-width: 560px) {
+  .contact-sheet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem 0.6rem;
+  }
+}
+.contact-item {
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.contact-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-frame {
+  position: relative;
+  aspect-ratio: 1/1;
+  padding: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.contact-frame[data-cutout=true] {
+  background: var(--bg-cutout);
+}
+
+.contact-item:hover .contact-frame {
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-print);
+  transform: translateY(-2px);
+}
+
+.contact-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.contact-frame[data-cutout=true] .contact-img {
+  object-fit: contain;
+}
+
+.contact-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-secondary);
+}
+
+.contact-fav-dot {
+  color: var(--heart);
+  flex-shrink: 0;
+}
+
+/* Modo Cine durante presentación */
+.lightbox.is-cinema {
+  background: #070605;
+}
+
+.lightbox.is-cinema .lightbox-bottom {
+  opacity: 0.28;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.lightbox.is-cinema .lightbox-bottom:hover {
+  opacity: 1;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+.lightbox.is-cinema .lightbox-image.is-kenburns {
+  animation: kenBurns 5s linear forwards;
+}
+
+/* Dorso 3D de la fotografía (tipo postal revelada) */
+.lb-flip-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  perspective: 1600px;
+}
+
+.lb-flip-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.lb-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.lb-face {
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lb-face--front {
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.lb-flip-card.is-flipped .lb-face--front {
+  pointer-events: none;
+}
+
+.lb-face--back {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.lb-flip-card.is-flipped .lb-face--back {
+  pointer-events: auto;
+}
+
+.postcard-back {
+  width: min(88vw, 520px);
+  min-height: min(68vh, 420px);
+  max-height: 100%;
+  background: #f5f0e8;
+  color: #1c1917;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: 3px;
+  border: 1px solid rgba(28, 25, 23, 0.16);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(28, 25, 23, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  overflow-y: auto;
+}
+
+.postcard-back-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.14);
+  padding-bottom: 0.75rem;
+}
+
+.postcard-plate {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6f675e;
+}
+
+.postcard-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9e472a;
+  border: 1.5px solid #9e472a;
+  padding: 5px 8px;
+  transform: rotate(4deg);
+  opacity: 0.88;
+}
+
+.postcard-back-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 400;
+  font-style: italic;
+  margin: 0;
+  color: #1c1917;
+  line-height: 1.15;
+}
+
+.postcard-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.postcard-field--grow {
+  flex: 1;
+}
+
+.postcard-field label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6f675e;
+}
+
+.postcard-field input,
+.postcard-field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.2);
+  color: #1c1917;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  padding: 0.35rem 0;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.postcard-field input:focus,
+.postcard-field textarea:focus {
+  border-bottom-color: #9e472a;
+}
+
+.postcard-field textarea {
+  min-height: 110px;
+  resize: vertical;
+  background-image: repeating-linear-gradient(transparent, transparent 29px, rgba(28, 25, 23, 0.08) 30px);
+  line-height: 30px;
+}
+
+.postcard-back-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(28, 25, 23, 0.12);
+}
+
+.postcard-save-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #6f675e;
+}
+
+.postcard-return-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #9e472a;
+  border-bottom: 1px solid #9e472a;
+  padding-bottom: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.postcard-return-btn:hover {
+  opacity: 0.72;
+}
+
 /*# sourceMappingURL=style.css.map */
