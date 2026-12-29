@@ -87,7 +87,7 @@ class DulceAlbumApp {
     }
 
     configurarPortadaDestacada() {
-        const preferidas = ['Dulce-Hector.jpg', 'Dulce-retrato-estudio.png', 'Dulce-corazones.jpg'];
+        const preferidas = ['Dulce-Hector.jpg', 'Dulce-retrato-estudio.png', 'Dulce-oleo-corona.jpg', 'Dulce-corazones.jpg'];
         this.featuredItems = preferidas
             .map((name) => this.todasLasFotos.find((f) => f.archivo === name))
             .filter(Boolean);

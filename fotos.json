@@ -569,6 +569,75 @@
             "ancho": 1728,
             "alto": 2304,
             "miniatura": "assets/thumbs/Dulce-retrato-estudio.webp"
+        },
+        {
+            "archivo": "Dulce-monito-peluche.jpg",
+            "descripcion": "Abrazo con monito",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 2336,
+            "alto": 1752,
+            "miniatura": "assets/thumbs/Dulce-monito-peluche.webp"
+        },
+        {
+            "archivo": "Dulce-oleo-corona.jpg",
+            "descripcion": "Óleo real con corona",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 896,
+            "alto": 1200,
+            "miniatura": "assets/thumbs/Dulce-oleo-corona.webp"
+        },
+        {
+            "archivo": "Dulce-halloween-calabazas.jpg",
+            "descripcion": "Dulce de Halloween",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 800,
+            "alto": 1332,
+            "miniatura": "assets/thumbs/Dulce-halloween-calabazas.webp",
+            "fondo": "claro"
+        },
+        {
+            "archivo": "Dulce-cerdito-granja.jpg",
+            "descripcion": "Amigos en la granja",
+            "categorias": [
+                "dulce",
+                "artisticas"
+            ],
+            "ancho": 941,
+            "alto": 1136,
+            "miniatura": "assets/thumbs/Dulce-cerdito-granja.webp"
+        },
+        {
+            "archivo": "Dulce-peluche-sonrisa.jpg",
+            "descripcion": "Mirada relajada",
+            "categorias": [
+                "dulce"
+            ],
+            "ancho": 752,
+            "alto": 1379,
+            "miniatura": "assets/thumbs/Dulce-peluche-sonrisa.webp",
+            "fondo": "claro"
+        },
+        {
+            "archivo": "Dulce-Hector-glamour-87.jpg",
+            "descripcion": "Glamour Portraits 87",
+            "categorias": [
+                "dulce",
+                "hector",
+                "juntos",
+                "artisticas"
+            ],
+            "ancho": 1365,
+            "alto": 768,
+            "miniatura": "assets/thumbs/Dulce-Hector-glamour-87.webp"
         }
     ]
 }
