@@ -1,0 +1,83 @@
+---
+import type { Photo } from '../lib/photos';
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+
+const curatedNames = [
+  'Dulce-oleo-corona.jpg',
+  'Dulce-monito-peluche.jpg',
+  'Dulce-Hector-glamour-87.jpg',
+  'Dulce-surf-tiburon.gif',
+  'Dulce-retrato-estudio.png',
+  'Dulce-cerdito-granja.jpg',
+  'Dulce-rockera-80s.gif',
+  'Dulce-corazones.jpg',
+  'Dulce-Hector.jpg',
+  'Dulce-halloween-calabazas.jpg',
+  'Dulce-reina-flores.png',
+  'Dulce-oreja-arriba.gif',
+];
+
+const items = curatedNames
+  .map((name) => photos.find((p) => p.archivo === name))
+  .filter((p): p is Photo => Boolean(p));
+
+// Duplicamos el reel para un loop continuo e imperceptible
+const doubled = [...items, ...items];
+---
+
+<section aria-label="Recorrido destacado" class="overflow-hidden border-b border-[var(--rule)] py-7 md:py-9">
+  <div class="mx-auto mb-4 flex w-[min(92vw,1280px)] items-center justify-between gap-4">
+    <p class="m-0 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+      En exhibición · Deslizá o hacé clic para abrir
+    </p>
+    <span class="hidden sm:inline font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[var(--accent)]">
+      Selección destacada
+    </span>
+  </div>
+
+  <div class="ribbon-viewport ribbon-mask relative w-full overflow-hidden">
+    <div class="ribbon-track gap-4 md:gap-5 px-2.5">
+      {doubled.map((foto, i) => (
+        <button
+          type="button"
+          data-open-archivo={foto.archivo}
+          aria-label={`Abrir ${foto.descripcion}`}
+          tabindex={i >= items.length ? -1 : 0}
+          class="group relative shrink-0 cursor-pointer border border-[var(--rule)] bg-[var(--bg-elevated)] p-1.5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[var(--rule-strong)] hover:shadow-[var(--shadow-print)]"
+        >
+          <div
+            class:list={[
+              'relative h-32 md:h-40 overflow-hidden rounded-[1px]',
+              foto.fondo === 'claro' ? 'bg-[var(--bg-cutout)] p-1.5' : 'bg-[var(--bg-mat)]',
+              foto.ancho && foto.alto && foto.ancho > foto.alto ? 'w-48 md:w-60' : 'w-28 md:w-36',
+            ]}
+          >
+            <img
+              src={foto.thumbUrl}
+              alt={i >= items.length ? '' : foto.descripcion}
+              loading="lazy"
+              decoding="async"
+              class:list={[
+                'h-full w-full transition-transform duration-500 ease-out group-hover:scale-105',
+                foto.fondo === 'claro' ? 'object-contain' : 'object-cover object-center',
+              ]}
+            />
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2 px-0.5">
+            <span class="max-w-[11ch] md:max-w-[15ch] truncate font-serif text-[0.8rem] italic text-[var(--ink-secondary)] group-hover:text-[var(--ink)]">
+              {foto.descripcion}
+            </span>
+            <span class="font-mono text-[0.62rem] tabular-nums text-[var(--ink-muted)]">
+              {foto.plate}
+            </span>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

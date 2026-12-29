@@ -5,13 +5,22 @@ interface Props {
 const { total } = Astro.props;
 ---
 
-<footer class="mx-auto flex w-[min(92vw,1280px)] flex-wrap items-center justify-between gap-4 border-t border-[var(--rule)] pb-10 pt-7 font-mono text-[0.72rem] text-[var(--ink-muted)]">
-  <span>Dulce &amp; Hector — Archivo Fotográfico · {total} láminas</span>
-  <a
-    href="#top"
-    data-scroll-top
-    class="border-b border-[var(--rule-strong)] pb-0.5 text-[var(--ink-secondary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-  >
-    Volver arriba ↑
-  </a>
+<footer class="mx-auto w-[min(92vw,1280px)] border-t border-[var(--rule)] pb-10 pt-12">
+  <div class="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+    <p class="m-0 font-serif text-[clamp(1.85rem,4vw,3.1rem)] font-normal italic leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+      Hecho con cariño para <span class="text-[var(--accent)]">Dulce</span>.
+    </p>
+    <a
+      href="#top"
+      data-scroll-top
+      class="shrink-0 border-b border-[var(--rule-strong)] pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[var(--ink-secondary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+    >
+      Volver arriba ↑
+    </a>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)] pt-5 font-mono text-[0.7rem] text-[var(--ink-muted)]">
+    <span>Dulce &amp; Hector — Archivo Fotográfico · {total} láminas</span>
+    <span>Astro · Tailwind CSS</span>
+  </div>
 </footer>

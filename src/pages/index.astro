@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Masthead from '../components/Masthead.astro';
+import ShowcaseRibbon from '../components/ShowcaseRibbon.astro';
+import CuratorSpread from '../components/CuratorSpread.astro';
 import FilterBar from '../components/FilterBar.astro';
 import Gallery from '../components/Gallery.astro';
 import Lightbox from '../components/Lightbox.astro';
@@ -17,6 +19,8 @@ const featured = getFeaturedPhotos();
 
   <main>
     <Masthead total={ALL_PHOTOS.length} gifs={counts.gifs} featured={featured} />
+    <ShowcaseRibbon photos={ALL_PHOTOS} />
+    <CuratorSpread photos={ALL_PHOTOS} />
     <FilterBar counts={counts} />
     <Gallery photos={ALL_PHOTOS} />
   </main>

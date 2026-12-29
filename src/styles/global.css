@@ -398,3 +398,140 @@
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ==========================================================================
+   EXHIBITION UPGRADES — Coreografía, Tira viva & Luz ambiental adaptativa
+   ========================================================================== */
+
+/* Coreografía de entrada editorial en primera carga */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  opacity: 0;
+  animation: riseIn 0.85s var(--ease-out) forwards;
+}
+.hero-reveal-1 { animation-delay: 40ms; }
+.hero-reveal-2 { animation-delay: 120ms; }
+.hero-reveal-3 { animation-delay: 210ms; }
+.hero-reveal-4 { animation-delay: 300ms; }
+.hero-reveal-plate { animation-delay: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* Tira cinematográfica infinita (se pausa al pasar el mouse) */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ribbon-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 48s linear infinite;
+  will-change: transform;
+}
+
+.ribbon-viewport:hover .ribbon-track,
+.ribbon-viewport:focus-within .ribbon-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+  }
+}
+
+/* Luz ambiental real derivada de la fotografía */
+.ambient-photo-bleed {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  filter: blur(68px) saturate(1.45);
+  opacity: 0.28;
+  transform: scale(1.1);
+  transition: background-image 0.5s ease, opacity 0.6s ease;
+}
+
+[data-theme="dark"] .ambient-photo-bleed {
+  opacity: 0.34;
+}
+
+.lb-ambient-backdrop {
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  filter: blur(95px) saturate(1.55);
+  opacity: 0.34;
+  transform: scale(1.12);
+  transition: opacity 0.45s ease;
+}
+
+.lightbox.is-cinema .lb-ambient-backdrop {
+  opacity: 0.42;
+}
+
+/* Sheen sutil en las láminas del Curator Spread */
+.spread-card {
+  transition: transform 0.6s var(--ease-out), box-shadow 0.5s var(--ease-out), border-color 0.35s ease;
+}
+.spread-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-print);
+}
+.spread-card img {
+  transition: transform 0.85s var(--ease-out);
+  will-change: transform;
+}
+.spread-card:hover img {
+  transform: scale(1.035);
+}
+
+/* Subrayado elegante en captions de galería */
+.photo-item figcaption {
+  position: relative;
+}
+.photo-item figcaption::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.photo-item:hover figcaption::after {
+  transform: scaleX(1);
+}

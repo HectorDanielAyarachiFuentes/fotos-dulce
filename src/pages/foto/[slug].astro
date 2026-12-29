@@ -49,25 +49,32 @@ const homeUrl = withBase('#archivo');
     </a>
 
     <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
-      <!-- Lámina enmarcada con View Transition desde la galería -->
-      <div class="relative border border-[var(--rule)] bg-[var(--bg-elevated)] p-3 md:p-5 shadow-[var(--shadow-print)]">
-        <span class="reg-mark top-1.5 left-1.5 border-t border-l" aria-hidden="true"></span>
-        <span class="reg-mark top-1.5 right-1.5 border-t border-r" aria-hidden="true"></span>
-        <span class="reg-mark bottom-1.5 left-1.5 border-b border-l" aria-hidden="true"></span>
-        <span class="reg-mark bottom-1.5 right-1.5 border-b border-r" aria-hidden="true"></span>
-
+      <!-- Lámina enmarcada con luz ambiental adaptativa y View Transition -->
+      <div class="relative">
         <div
-          class:list={[
-            'flex items-center justify-center overflow-hidden rounded-[2px]',
-            photo.fondo === 'claro' ? 'bg-[var(--bg-cutout)] p-6' : 'bg-[var(--bg-mat)]',
-          ]}
-        >
-          <img
-            transition:name={`plate-${photo.slug}`}
-            src={photo.imageUrl}
-            alt={photo.descripcion}
-            class="block max-h-[75vh] w-auto max-w-full object-contain"
-          />
+          class="ambient-photo-bleed rounded-full"
+          style={`background-image: url('${photo.thumbUrl}');`}
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10 border border-[var(--rule)] bg-[var(--bg-elevated)] p-3 md:p-5 shadow-[var(--shadow-print)]">
+          <span class="reg-mark top-1.5 left-1.5 border-t border-l" aria-hidden="true"></span>
+          <span class="reg-mark top-1.5 right-1.5 border-t border-r" aria-hidden="true"></span>
+          <span class="reg-mark bottom-1.5 left-1.5 border-b border-l" aria-hidden="true"></span>
+          <span class="reg-mark bottom-1.5 right-1.5 border-b border-r" aria-hidden="true"></span>
+
+          <div
+            class:list={[
+              'flex items-center justify-center overflow-hidden rounded-[2px]',
+              photo.fondo === 'claro' ? 'bg-[var(--bg-cutout)] p-6' : 'bg-[var(--bg-mat)]',
+            ]}
+          >
+            <img
+              transition:name={`plate-${photo.slug}`}
+              src={photo.imageUrl}
+              alt={photo.descripcion}
+              class="block max-h-[75vh] w-auto max-w-full object-contain"
+            />
+          </div>
         </div>
       </div>
 

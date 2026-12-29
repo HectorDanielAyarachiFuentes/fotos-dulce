@@ -97,6 +97,8 @@ export function initAlbumPage() {
     const img = document.getElementById('featured-plate-img') as HTMLImageElement | null;
     const cap = document.getElementById('featured-plate-caption');
     const stamp = document.getElementById('daily-stamp');
+    const badge = document.getElementById('featured-plate-badge');
+    const bleed = document.getElementById('hero-ambient-bleed');
     if (img) {
       if (instant) {
         img.src = foto.thumbUrl;
@@ -112,6 +114,8 @@ export function initAlbumPage() {
     }
     if (cap) cap.textContent = foto.descripcion;
     if (stamp) stamp.textContent = idx === 0 ? dailyLabel : '';
+    if (badge) badge.textContent = `N.º ${foto.plate}`;
+    if (bleed) bleed.style.backgroundImage = `url('${foto.thumbUrl}')`;
     document.querySelectorAll('.plate-tab').forEach((t, i) => {
       t.classList.toggle('active', i === idx);
       t.classList.toggle('text-[var(--ink)]', i === idx);
@@ -446,6 +450,7 @@ export function initAlbumPage() {
   // --- Lightbox + Dorso 3D + Postal + Presentación de cine ---
   const lb = document.getElementById('album-lightbox')!;
   const lbStage = document.getElementById('lightbox-stage')!;
+  const lbAmbient = document.getElementById('lb-ambient-backdrop');
   const lbFlipCard = document.getElementById('lb-flip-card')!;
   const lbImg = document.getElementById('lightbox-img') as HTMLImageElement;
   const lbTitle = document.getElementById('lightbox-title')!;
@@ -617,6 +622,7 @@ export function initAlbumPage() {
     lbImg.classList.remove('is-kenburns');
     lbImg.classList.toggle('is-cutout', foto.fondo === 'claro');
     lbImg.alt = foto.descripcion;
+    if (lbAmbient) lbAmbient.style.backgroundImage = `url('${foto.thumbUrl}')`;
 
     const loader = new Image();
     loader.onload = () => {
@@ -833,6 +839,23 @@ export function initAlbumPage() {
     clearBtn.classList.remove('inline-flex');
     renderGallery();
     searchInput.focus();
+  });
+
+  // Tira viva y Selección del curador abren directo en el Lightbox
+  document.querySelectorAll<HTMLElement>('[data-open-archivo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const archivo = btn.dataset.openArchivo || '';
+      if (!archivo) return;
+      let idx = filteredPhotos.findIndex((p) => p.archivo === archivo);
+      if (idx === -1) {
+        activeCategory = 'todas';
+        searchQuery = '';
+        syncFilterUI();
+        renderGallery();
+        idx = filteredPhotos.findIndex((p) => p.archivo === archivo);
+      }
+      if (idx !== -1) openLightbox(idx);
+    });
   });
 
   // Inicialización inicial

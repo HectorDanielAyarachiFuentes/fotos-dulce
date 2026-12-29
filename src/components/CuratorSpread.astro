@@ -1,0 +1,125 @@
+---
+import type { Photo } from '../lib/photos';
+import { icons } from '../lib/icons';
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+
+const pick = (name: string) => photos.find((p) => p.archivo === name);
+const heroLeft = pick('Dulce-oleo-corona.jpg');
+const topRight = pick('Dulce-Hector-glamour-87.jpg');
+const bottomRightA = pick('Dulce-monito-peluche.jpg');
+const bottomRightB = pick('Dulce-cerdito-granja.jpg');
+---
+
+{heroLeft && topRight && bottomRightA && bottomRightB && (
+  <section aria-labelledby="curator-title" class="mx-auto w-[min(92vw,1280px)] border-b border-[var(--rule)] py-12 md:py-16">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="m-0 mb-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--accent)]">
+          Selección del curador
+        </p>
+        <h2
+          id="curator-title"
+          class="m-0 font-serif text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-tight tracking-[-0.02em] text-[var(--ink)]"
+        >
+          Cuatro retratos <em class="italic">imperdibles</em>
+        </h2>
+      </div>
+      <a
+        href="#archivo"
+        class="inline-flex items-center gap-1.5 border-b border-[var(--rule-strong)] pb-0.5 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-[var(--ink-secondary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        <span>Ver las {photos.length} láminas</span>
+        <span aria-hidden="true" class="[&_svg]:size-3.5" set:html={icons.arrowDown} />
+      </a>
+    </div>
+
+    <!-- Spread asimétrico de revista (Bento editorial con aire y proporciones reales) -->
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
+      <!-- Lámina vertical protagonista -->
+      <button
+        type="button"
+        data-open-archivo={heroLeft.archivo}
+        aria-label={`Abrir ${heroLeft.descripcion}`}
+        class="spread-card group relative flex cursor-pointer flex-col overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2.5 text-left md:col-span-5"
+      >
+        <div class="relative aspect-[3/4] md:aspect-auto md:flex-1 w-full overflow-hidden bg-[var(--bg-mat)]">
+          <img
+            src={heroLeft.thumbUrl}
+            alt={heroLeft.descripcion}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover object-center"
+          />
+          <span class="pointer-events-none absolute right-3 top-3 rounded-full bg-[#141311]/65 px-2.5 py-1 font-mono text-[0.64rem] uppercase tracking-[0.08em] text-[#efeae1] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+            Ver en grande
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline justify-between gap-3 px-1">
+          <div>
+            <span class="block font-serif text-[1.15rem] italic leading-tight text-[var(--ink)]">{heroLeft.descripcion}</span>
+            <span class="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-[var(--ink-muted)]">Obra destacada</span>
+          </div>
+          <span class="font-mono text-[0.72rem] tabular-nums text-[var(--accent)]">N.º {heroLeft.plate}</span>
+        </div>
+      </button>
+
+      <!-- Columna derecha: panorámica arriba + dúo abajo -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-7 md:gap-5">
+        <button
+          type="button"
+          data-open-archivo={topRight.archivo}
+          aria-label={`Abrir ${topRight.descripcion}`}
+          class="spread-card group relative cursor-pointer overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2.5 text-left sm:col-span-2"
+        >
+          <div class="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-mat)]">
+            <img
+              src={topRight.thumbUrl}
+              alt={topRight.descripcion}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+            <span class="pointer-events-none absolute right-3 top-3 rounded-full bg-[#141311]/65 px-2.5 py-1 font-mono text-[0.64rem] uppercase tracking-[0.08em] text-[#efeae1] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+              Ver en grande
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline justify-between gap-3 px-1">
+            <div>
+              <span class="block font-serif text-[1.15rem] italic leading-tight text-[var(--ink)]">{topRight.descripcion}</span>
+              <span class="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-[var(--ink-muted)]">Dulce &amp; Hector · Edición retro</span>
+            </div>
+            <span class="font-mono text-[0.72rem] tabular-nums text-[var(--accent)]">N.º {topRight.plate}</span>
+          </div>
+        </button>
+
+        {[bottomRightA, bottomRightB].map((foto) => (
+          <button
+            type="button"
+            data-open-archivo={foto.archivo}
+            aria-label={`Abrir ${foto.descripcion}`}
+            class="spread-card group relative cursor-pointer overflow-hidden border border-[var(--rule)] bg-[var(--bg-elevated)] p-2.5 text-left"
+          >
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-mat)]">
+              <img
+                src={foto.thumbUrl}
+                alt={foto.descripcion}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-center"
+              />
+            </div>
+            <div class="mt-2.5 flex items-baseline justify-between gap-2 px-1">
+              <span class="truncate font-serif text-[1.02rem] italic text-[var(--ink)]">{foto.descripcion}</span>
+              <span class="shrink-0 font-mono text-[0.68rem] tabular-nums text-[var(--accent)]">N.º {foto.plate}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -106,6 +106,7 @@ const { total } = Astro.props;
   </div>
 
   <div id="lightbox-stage" class="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-3 py-4 md:px-16 [touch-action:pan-y]">
+    <div id="lb-ambient-backdrop" class="lb-ambient-backdrop" aria-hidden="true"></div>
     <button
       type="button"
       id="lightbox-prev"
@@ -114,7 +115,7 @@ const { total } = Astro.props;
       set:html={icons.arrowLeft}
     />
 
-    <div id="lb-flip-scene" class="lb-flip-scene flex h-full min-h-0 w-full items-center justify-center">
+    <div id="lb-flip-scene" class="lb-flip-scene relative z-10 flex h-full min-h-0 w-full items-center justify-center">
       <div id="lb-flip-card" class="lb-flip-card">
         <div class="lb-face lb-face--front">
           <img
@@ -189,7 +190,7 @@ const { total } = Astro.props;
       set:html={icons.arrowRight}
     />
 
-    <p id="lightbox-note" class="mt-3 max-w-[62ch] empty:hidden text-center font-serif text-[0.92rem] italic text-[#b7afa2]"></p>
+    <p id="lightbox-note" class="relative z-10 mt-3 max-w-[62ch] empty:hidden text-center font-serif text-[0.92rem] italic text-[#b7afa2]"></p>
   </div>
 
   <div class="lightbox-bottom relative flex flex-col gap-2.5 border-t border-white/10 px-4 pb-3.5 pt-3 md:px-8">
